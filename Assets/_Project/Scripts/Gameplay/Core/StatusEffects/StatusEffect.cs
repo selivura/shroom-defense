@@ -29,17 +29,29 @@ namespace ShroomDefense.Gameplay
 
         }
 
-        public virtual void OnUnitBeforeActionsExecuted()
+        internal void UnitBeforeActionsExecuted()
+        {
+            OnUnitBeforeActionsExecuted();
+        }
+        protected virtual void OnUnitBeforeActionsExecuted()
         {
 
         }
 
-        public virtual void OnUnitAfterActionsExecuted()
+        internal void UnitAfterActionsExecuted()
+        {
+            OnUnitAfterActionsExecuted();
+        }
+        protected virtual void OnUnitAfterActionsExecuted()
         {
 
         }
 
-        public virtual void OnExpire()
+        internal void Expire()
+        {
+            OnExpire();
+        }
+        protected virtual void OnExpire()
         {
 
         }
@@ -51,6 +63,11 @@ namespace ShroomDefense.Gameplay
         /// <param name="newInstance"></param>
         /// <returns>true, если новый наложенный эффект нужно удалить, false если оставить</returns>
         public virtual bool HandleAnotherInstance(StatusEffect newInstance)
+        {
+            return false;
+        }
+
+        protected virtual bool OnHandleAnotherInstance(StatusEffect newInstance)
         {
             return false;
         }

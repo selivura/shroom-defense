@@ -6,7 +6,6 @@ using Unity.Properties;
 using UnityEngine;
 using UnityEngine.Events;
 using VContainer;
-using static UnityEngine.Rendering.DebugUI.Table;
 
 namespace ShroomDefense.Gameplay
 {
@@ -86,7 +85,7 @@ namespace ShroomDefense.Gameplay
                 return;
             }
             _resolver.Inject(component);
-            component.InitializeComponent(this);
+            UniTask.Void(() => component.InitializeComponent(this));
             _unitComponents.Add(component);
         }
 

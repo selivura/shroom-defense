@@ -18,7 +18,6 @@ namespace ShroomDefense.Gameplay
 
         private BattleMap _battleMap;
         private TurnManager _turnManager;
-        private PlayerUIHandCardsController _handCardsController;
 
         [SerializeField] private int _currentHP = 100;
         [field:SerializeField] public StatController StatController { get; private set; } = new();
@@ -37,16 +36,17 @@ namespace ShroomDefense.Gameplay
             get => _currentHP;
         }
 
+        public event Action<List<Card>> OnHandChanged;
+
 
         [Inject]
-        public void Construct(IObjectResolver resolver, DeckbuildResults persDeck, BattleMap map, TurnManager turnManager, CardFactory cardFactory, PlayerUIHandCardsController handCardsController)
+        public void Construct(IObjectResolver resolver, DeckbuildResults persDeck, BattleMap map, TurnManager turnManager, CardFactory cardFactory)
         {
             _resolver = resolver;
             _persistentDeck = persDeck;
             _battleMap = map;
             _turnManager = turnManager;
             _cardFactory = cardFactory;
-            _handCardsController = handCardsController;
 
             _currentDeck = new Deck(_persistentDeck.DraftedDeck.CardPrefabs);
         }
@@ -122,7 +122,7 @@ namespace ShroomDefense.Gameplay
             }
 
             _cardsInHand.Add(_cardFactory.Create(cardPrefab));
-            _handCardsController?.SyncHand(_cardsInHand);
+            OnHandChanged?.Invoke(_cardsInHand);
             return true;
         }
 
@@ -183,7 +183,7 @@ namespace ShroomDefense.Gameplay
             CurrentMana -= card.ManaCost;
             _cardsInHand.RemoveAt(index);
             Destroy(card.gameObject);
-            _handCardsController.SyncHand(_cardsInHand);
+            OnHandChanged?.Invoke(_cardsInHand);
             return PlayerCardPlayResult.Success;
         }
 
@@ -191,7 +191,7 @@ namespace ShroomDefense.Gameplay
         {
             if (_cardsInHand.Count <= index) return;
             _cardsInHand.RemoveAt(index);
-            _handCardsController.SyncHand(_cardsInHand);
+            OnHandChanged?.Invoke(_cardsInHand);
         }
 
         public void DropRandomCardFromHand()
@@ -212,7 +212,7 @@ namespace ShroomDefense.Gameplay
                 Debug.LogWarning("Cannot end turn. It's not the player's turn.");
                 return;
             }
-            _turnManager.FinishActions();
+            _turnManager.FinishPlayerAdvance();
         }
 
         public void UseTool()

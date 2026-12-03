@@ -25,6 +25,16 @@ namespace ShroomDefense.Gameplay
             _popupFactory = popupFactory;
         }
 
+        private void OnEnable()
+        {
+            _playerController.OnHandChanged += SyncHand;
+        }
+
+        private void OnDisable()
+        {
+            _playerController.OnHandChanged -= SyncHand;
+        }
+
         public void SyncHand(IReadOnlyCollection<Card> hand)
         {
             foreach (var draggableCard in _draggableCards)

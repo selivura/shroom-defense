@@ -21,6 +21,7 @@ namespace ShroomDefense.UI
             popup.PopUpText = text;
             popup.PopUpColor = color;
             popup.transform.position = position;
+            popup.Animate();
             return popup;
         }
     }

@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 using VContainer;
 
@@ -13,7 +14,7 @@ namespace ShroomDefense.Gameplay
         {
             _battleMap = battleMap;
         }
-        public void Advance()
+        public async UniTask Advance()
         {
             int direction = 1;
             if (unit.Position.x > 0)

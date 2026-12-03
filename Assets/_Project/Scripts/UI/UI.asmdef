@@ -1,0 +1,20 @@
+{
+    "name": "UI",
+    "rootNamespace": "ShroomDefense.UI",
+    "references": [
+        "GUID:78816a9cc5175294da05d0f496a76ad8",
+        "GUID:b0214a6008ed146ff8f122a6a9c2f6cc",
+        "GUID:776d03a35f1b52c4a9aed9f56d7b4229",
+        "GUID:9f69e00aa20798d4ab318aa3be0f453d",
+        "GUID:2dfa500cfa0233f408e992a8d37dd750"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
