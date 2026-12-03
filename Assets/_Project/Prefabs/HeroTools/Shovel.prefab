@@ -77,7 +77,7 @@ MonoBehaviour:
   OnInvalidTargetSelected:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8347277300489375260}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: ShroomDefense.Gameplay.HeroTool, Assembly-CSharp
         m_MethodName: CancelUse
         m_Mode: 1
@@ -92,7 +92,7 @@ MonoBehaviour:
   OnCancelSelect:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8347277300489375260}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: ShroomDefense.Gameplay.HeroTool, Assembly-CSharp
         m_MethodName: CancelUse
         m_Mode: 1
@@ -113,7 +113,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2758903731335233226}
-  - component: {fileID: 8347277300489375260}
+  - component: {fileID: 2265557068068933331}
   - component: {fileID: 5456200441242725623}
   m_Layer: 0
   m_Name: Shovel
@@ -140,7 +140,7 @@ Transform:
   - {fileID: 94546368381730417}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8347277300489375260
+--- !u!114 &2265557068068933331
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -149,9 +149,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 5896681717319536748}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0b67f67dd09bab54fbd720fdb8c9ccdd, type: 3}
+  m_Script: {fileID: 11500000, guid: ee79ac657c18b274b9cb498458d33e68, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShroomDefense.HeroTool
+  m_EditorClassIdentifier: Assembly-CSharp::ShroomDefense.Gameplay.HeroTool
   <ManaCost>k__BackingField: 2
   OnToolStartUse:
     m_PersistentCalls:
@@ -260,7 +260,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 8347277300489375260}
+      - m_Target: {fileID: 2265557068068933331}
         m_TargetAssemblyTypeName: ShroomDefense.Gameplay.HeroTool, Assembly-CSharp
         m_MethodName: SucceedUse
         m_Mode: 1
@@ -275,7 +275,7 @@ MonoBehaviour:
   OnInvalidTargetSelected:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8347277300489375260}
+      - m_Target: {fileID: 2265557068068933331}
         m_TargetAssemblyTypeName: ShroomDefense.Gameplay.HeroTool, Assembly-CSharp
         m_MethodName: CancelUse
         m_Mode: 1
@@ -290,7 +290,7 @@ MonoBehaviour:
   OnCancelSelect:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8347277300489375260}
+      - m_Target: {fileID: 2265557068068933331}
         m_TargetAssemblyTypeName: ShroomDefense.Gameplay.HeroTool, Assembly-CSharp
         m_MethodName: CancelUse
         m_Mode: 1

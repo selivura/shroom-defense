@@ -97,6 +97,11 @@ namespace ShroomDefense.Gameplay
             }
         }
 
+        public void IncreaseCurrentMana(int amount)
+        {
+            CurrentMana += amount;
+        }
+
         /// <summary>
         /// Дать игроку в руку определенную карту
         /// </summary>
