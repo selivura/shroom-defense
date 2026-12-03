@@ -319,7 +319,7 @@ GameObject:
   - component: {fileID: 580250534723787215}
   - component: {fileID: 3027680591985074582}
   m_Layer: 0
-  m_Name: Square
+  m_Name: Graphics
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

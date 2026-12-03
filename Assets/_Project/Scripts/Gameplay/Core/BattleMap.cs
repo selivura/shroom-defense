@@ -11,7 +11,11 @@ namespace ShroomDefense.Gameplay
         /// Each row has columns. Negative index columns are player cells, positive - enemy.
         /// </summary>
         public List<Row> Rows = new() { new(), new(), new() };
-        public Vector2Int UnitWorldDistance = new(1, 1);
+        public Vector2 UnitWorldDistance = new(1.1f, 1.1f);
+
+        public float _distanceFromCenter = 1.1f;
+
+        public Vector2 Offset = new Vector2(0, 3);
 
         public Vector2Int MinBounds = new(-5, 0);
         public Vector2Int MaxBounds = new(5, 2);
@@ -32,7 +36,7 @@ namespace ShroomDefense.Gameplay
                 for (int y = 0; y < boundSizeY; y++)
                 {
                     var posY = MinBounds.y + y;
-                    var cell = Instantiate(_mapWorldCellPrefab, new Vector3(transform.position.x + posX * UnitWorldDistance.x, transform.position.y + -posY * UnitWorldDistance.y, 0), Quaternion.identity, transform);
+                    var cell = Instantiate(_mapWorldCellPrefab, MapToWorldPos(new Vector2Int(posX, posY)), Quaternion.identity, transform);
                     cell.MapPosition = new Vector2Int(posX, posY);
                 }
             }
@@ -52,7 +56,7 @@ namespace ShroomDefense.Gameplay
             }
             row.Units[coordinates.x] = unit;
 
-            unit.transform.position = new Vector2(transform.position.x + coordinates.x * UnitWorldDistance.x, transform.position.y + -coordinates.y * UnitWorldDistance.y);
+            unit.transform.position = MapToWorldPos(new Vector2Int(coordinates.x, coordinates.y));
         }
 
         public bool ClearCell(Vector2Int position)
@@ -88,6 +92,41 @@ namespace ShroomDefense.Gameplay
         public void RegisterVictim()
         {
             TotalVictimsCount++;
+        }
+
+        private void OnDrawGizmosSelected()
+        {
+            // Draw squares for cell positions
+            Gizmos.color = Color.blue;
+
+            int boundSizeX = MaxBounds.x - MinBounds.x + 1;
+            int boundSizeY = MaxBounds.y - MinBounds.y + 1;
+            for (int x = 0; x < boundSizeX; x++)
+            {
+                var posX = MinBounds.x + x;
+                if (posX == 0)
+                {
+                    continue;
+                }
+                for (int y = 0; y < boundSizeY; y++)
+                {
+                    var posY = MinBounds.y + y;
+                    Gizmos.DrawWireCube(MapToWorldPos(new Vector2Int(posX, posY)), new Vector2(1.5f,1.5f));
+                    
+                }
+            }
+        }
+
+        public Vector2 MapToWorldPos(Vector2Int world)
+        {
+            return new Vector2(
+                Offset.x
+                + transform.position.x
+                + _distanceFromCenter * Mathf.Sign(world.x)
+                + world.x * UnitWorldDistance.x,
+                Offset.y
+                + transform.position.y
+                + -world.y * UnitWorldDistance.y);
         }
     }
 

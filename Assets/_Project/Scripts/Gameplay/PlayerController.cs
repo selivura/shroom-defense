@@ -247,7 +247,6 @@ namespace ShroomDefense.Gameplay
             CurrentMana -= _tool.ManaCost;
             _tool.OnSuccessfullyUsed.RemoveListener(OnToolSuccessfulyUsed);
             _tool.OnSuccessfullyUsed.RemoveListener(OnToolCancelledUse);
-            Debug.Log("COCK");
         }
 
         private void OnToolCancelledUse()

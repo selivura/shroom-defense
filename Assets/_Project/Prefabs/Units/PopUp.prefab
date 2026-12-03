@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2208125557695101035}
   - component: {fileID: 3643484961861252858}
   - component: {fileID: 7536947307064021820}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: PopUp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -104,4 +104,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShroomDefense.UI.PopupView
   PopUpText: '?'
-  PopUpColor: {r: 1, g: 1, b: 1, a: 1}
+  PopUpColor:
+    m_Value: {r: 1, g: 1, b: 1, a: 1}
+    m_Keyword: 0
+  _moveY: 1
