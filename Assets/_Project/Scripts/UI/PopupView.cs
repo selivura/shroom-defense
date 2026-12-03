@@ -13,6 +13,8 @@ namespace ShroomDefense.UI
 
         [SerializeField] private float _moveY = 1;
 
+        Sequence _activeSequence;
+
         private void Awake()
         {
             _panelRenderer = GetComponentInChildren<PanelRenderer>();
@@ -22,18 +24,21 @@ namespace ShroomDefense.UI
             }
         }
 
+        public void Animate()
+        {
+            _activeSequence?.Kill();
+            _activeSequence = DOTween.Sequence(this)
+                .Append(transform.DOMoveY(transform.position.y + _moveY, 0.5f))
+                .AppendCallback(() => gameObject.SetActive(false));
+        }
         private void OnEnable()
         {
             _panelRenderer.RegisterUIReloadCallback(OnUIReolad);
-            DOTween.Sequence(transform)
-                .Append(transform.DOMoveY(transform.position.y + _moveY, 0.5f))
-                .AppendCallback(() => gameObject.SetActive(false));
             
         }
         private void OnDisable()
         {
             _panelRenderer.UnregisterUIReloadCallback(OnUIReolad);
-            transform.DOKill();
         }
 
         private void OnUIReolad(PanelRenderer panelRenderer, VisualElement rootElement, int version)

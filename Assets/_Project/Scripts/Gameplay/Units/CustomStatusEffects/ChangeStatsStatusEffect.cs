@@ -34,7 +34,7 @@ namespace ShroomDefense.Gameplay
         {
             unit.StatController.AddModifierToAllStatsOfTypes(_statTypes, _mod);
         }
-        public override void OnExpire()
+        protected override void OnExpire()
         {
             unit.StatController.RemoveModifierFromAllStatsOfTypes(_statTypes, _mod);
         }

@@ -4,7 +4,7 @@ using UnityEngine;
 namespace ShroomDefense.Gameplay
 {
     [AddComponentMenu("UnitComponents/HealEveryoneOnMyTeam")]
-    public class HealEveryoneOnMyTeam : UnitComponent
+    public class HealEveryoneOnMyTeamUnitComponent : UnitComponent
     {
         [SerializeField] private int _healAmount = 1;
         public override async UniTask DoComponentAction()

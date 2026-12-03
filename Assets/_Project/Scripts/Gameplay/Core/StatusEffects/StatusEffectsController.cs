@@ -37,7 +37,7 @@ namespace ShroomDefense.Gameplay
         {
             foreach (var effect in _appliedEffects.ToArray())
             {
-                effect.OnUnitAfterActionsExecuted();
+                effect.UnitAfterActionsExecuted();
                 effect.DurationTurns--;
                 if (effect.DurationTurns <= 0)
                 {
@@ -50,7 +50,7 @@ namespace ShroomDefense.Gameplay
         {
             foreach (var effect in _appliedEffects.ToArray())
             {
-                effect.OnUnitBeforeActionsExecuted();
+                effect.UnitBeforeActionsExecuted();
             }
         }
 
@@ -72,7 +72,7 @@ namespace ShroomDefense.Gameplay
 
         public void RemoveEffect(StatusEffect statusEffect)
         {
-            statusEffect.OnExpire();
+            statusEffect.Expire();
             _appliedEffects.Remove(statusEffect);
         }
     }

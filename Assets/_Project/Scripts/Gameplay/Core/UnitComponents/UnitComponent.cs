@@ -38,7 +38,7 @@ namespace ShroomDefense.Gameplay
             }
         }
 
-        public async UniTask ExecuteAction()
+        internal async UniTask OnUnitExecuteAction()
         {
             if (_autoExecuteActionOn == ActionExecuteType.OnExecuteAction)
             {

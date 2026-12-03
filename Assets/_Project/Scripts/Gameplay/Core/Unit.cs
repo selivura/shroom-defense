@@ -6,7 +6,6 @@ using Unity.Properties;
 using UnityEngine;
 using UnityEngine.Events;
 using VContainer;
-using static UnityEngine.Rendering.DebugUI.Table;
 
 namespace ShroomDefense.Gameplay
 {
