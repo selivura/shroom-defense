@@ -8,13 +8,19 @@ namespace ShroomDefense.Gameplay
         [SerializeField] private int _cardIndex;
         [SerializeField] private SpriteRenderer _iconRenderer;
         private PlayerUIHandCardsController _handCardsController;
+        private Card _card;
+        private Vector3 _handLocalPosition;
+        private float _dragStartWorldZ;
+        private bool _isDragging;
+
+        public int CardIndex => _cardIndex;
+        public bool IsDragging => _isDragging;
 
         [Inject]
         public void Construct(PlayerUIHandCardsController handCardsController)
         {
             _handCardsController = handCardsController;
         }
-        private Vector2 _originalPosition;
         public void SetCardIndex(int index)
         {
             _cardIndex = index;
@@ -23,19 +29,38 @@ namespace ShroomDefense.Gameplay
         public void SetCard(int index, Card card)
         {
             SetCardIndex(index);
+            _card = card;
             if (_iconRenderer != null)
             {
                 _iconRenderer.sprite = card?.CardIcon;
             }
         }
+
+        public bool RepresentsCard(Card card)
+        {
+            return _card == card;
+        }
+
+        public void SetHandPosition(Vector3 localPosition)
+        {
+            _handLocalPosition = localPosition;
+            if (!_isDragging)
+            {
+                transform.localPosition = localPosition;
+            }
+        }
+
         public void BeginDrag()
         {
-            _originalPosition = transform.position;
+            _handLocalPosition = transform.localPosition;
+            _isDragging = true;
+            _dragStartWorldZ = transform.position.z;
         }
 
         public void CancelDrag()
         {
-            transform.position = _originalPosition;
+            transform.localPosition = _handLocalPosition;
+            _isDragging = false;
         }
 
         public void FinishDrag()
@@ -55,6 +80,10 @@ namespace ShroomDefense.Gameplay
                     {
                         CancelDrag();
                     }
+                    else
+                    {
+                        _isDragging = false;
+                    }
                     return;
                 }
             }
@@ -63,7 +92,7 @@ namespace ShroomDefense.Gameplay
 
         public void UpdateDrag(Vector2 position)
         {
-            transform.position = position;
+            transform.position = new Vector3(position.x, position.y, _dragStartWorldZ);
         }
     }
 
