@@ -212,7 +212,7 @@ namespace ShroomDefense.Gameplay
                 Debug.LogWarning("Cannot end turn. It's not the player's turn.");
                 return;
             }
-            _turnManager.FinishActions();
+            _turnManager.FinishPlayerAdvance();
         }
 
         public void UseTool()

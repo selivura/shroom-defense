@@ -40,7 +40,7 @@ namespace ShroomDefense.Composition
             await UniTask.WaitForSeconds(1);
             Debug.Log("1");
             await UniTask.WaitForSeconds(1);
-            _turnManager.StartGame();
+            await _turnManager.StartGame();
         }
     }
 }
