@@ -85,7 +85,7 @@ namespace ShroomDefense.Gameplay
                 return;
             }
             _resolver.Inject(component);
-            component.InitializeComponent(this);
+            UniTask.Void(() => component.InitializeComponent(this));
             _unitComponents.Add(component);
         }
 
