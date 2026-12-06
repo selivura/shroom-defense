@@ -18,6 +18,8 @@ namespace ShroomDefense.Gameplay
 
     public class TurnManager : MonoBehaviour
     {
+        private const float MinimumEnemyTurnDuration = 1f;
+
         private BattleMap _battleMap;
         [field:SerializeField] [field:ReadOnly] public TurnType CurrentTurn { get; private set; } = TurnType.EnemyAdvance;
         public UnityEvent<TurnType> OnTurnChanged;
@@ -38,7 +40,9 @@ namespace ShroomDefense.Gameplay
 
         public async UniTask StartGame()
         {
+            float enemyTurnStartedAt = Time.time;
             await AdvanceEnemy();
+            await WaitForMinimumEnemyTurnDuration(enemyTurnStartedAt);
             SetTurn(TurnType.PlayerAdvance);
         }
 
@@ -55,9 +59,20 @@ namespace ShroomDefense.Gameplay
         private async UniTask ExecuteTurnCycle()
         {
             await ExecutePlayerTurn();
+            float enemyTurnStartedAt = Time.time;
             await ExecuteEnemyTurn();
             await AdvanceEnemy();
+            await WaitForMinimumEnemyTurnDuration(enemyTurnStartedAt);
             SetTurn(TurnType.PlayerAdvance);
+        }
+
+        private static async UniTask WaitForMinimumEnemyTurnDuration(float startedAt)
+        {
+            float remaining = MinimumEnemyTurnDuration - (Time.time - startedAt);
+            if (remaining > 0f)
+            {
+                await UniTask.WaitForSeconds(remaining);
+            }
         }
 
         private void SetTurn(TurnType turnType)

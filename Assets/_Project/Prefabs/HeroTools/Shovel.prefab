@@ -48,6 +48,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee79ac657c18b274b9cb498458d33e68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShroomDefense.Gameplay.HeroTool
+  <ToolName>k__BackingField: Shovel
+  <Icon>k__BackingField: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  <Description>k__BackingField: Move a unit to another tile.
   <ManaCost>k__BackingField: 2
   OnToolStartUse:
     m_PersistentCalls:

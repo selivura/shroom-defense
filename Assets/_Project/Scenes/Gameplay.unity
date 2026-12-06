@@ -185,6 +185,8 @@ MonoBehaviour:
   _playerUIHandCardsController: {fileID: 900000102}
   _waveController: {fileID: 2079713408}
   _tooltipManager: {fileID: 892194677}
+  _gameplayHudAsset: {fileID: 9197481963319205126, guid: 6e3ef258fa164287a018268780b4d227, type: 3}
+  _panelSettings: {fileID: 11400000, guid: e602116d366ae434896d7f3946fe45fa, type: 2}
 --- !u!1 &231918574
 GameObject:
   m_ObjectHideFlags: 0
@@ -284,6 +286,7 @@ MonoBehaviour:
         _baseValue: 4
   _maxManaStatType: {fileID: 11400000, guid: 7f495c6ab8dd5a44887531606536aeae, type: 2}
   _tool: {fileID: 0}
+  _maxHealthStatType: {fileID: 11400000, guid: 98a67a176e326fc449d2caca0974326b, type: 2}
   <CurrentMana>k__BackingField: 4
   <StartHandSize>k__BackingField: 4
 --- !u!1 &432977766
@@ -766,7 +769,7 @@ Transform:
   m_GameObject: {fileID: 903257888}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.8, y: 1.5, z: 0}
+  m_LocalPosition: {x: -1.8, y: 0.75, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1230,7 +1233,7 @@ SpriteRenderer:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
-  m_DrawMode: 0
+  m_DrawMode: 2
   m_Size: {x: 16, y: 9}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0

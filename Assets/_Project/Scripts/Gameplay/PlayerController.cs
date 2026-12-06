@@ -24,16 +24,35 @@ namespace ShroomDefense.Gameplay
         [SerializeField] [Required] private StatType _maxManaStatType;
         [SerializeField] private HeroTool _tool;
         private IObjectResolver _resolver;
+        [SerializeField] [Required] private StatType _maxHealthStatType;
 
         [field:SerializeField] public int CurrentMana { get; private set; } = 999;
         [field: SerializeField] public int StartHandSize { get; private set; } = 4;
 
 
         public IReadOnlyCollection<Card> Hand => _cardsInHand.AsReadOnly();
+        public HeroTool CurrentTool => _tool;
+        public int CardsRemainingInDeck => _currentDeck?.CardPrefabs.Count ?? 0;
 
         public int CurrentHP
         {
             get => _currentHP;
+        }
+
+        public int MaxHP
+        {
+            get
+            {
+                if (_maxHealthStatType == null)
+                {
+                    throw new NullReferenceException("Max health stat type is not assigned.");
+                }
+                if (!StatController.GetStatValue(_maxHealthStatType, out float maxHealth))
+                {
+                    throw new NullReferenceException("Max health stat type is not found in player's stat controller.");
+                }
+                return Mathf.RoundToInt(maxHealth);
+            }
         }
 
         public event Action<List<Card>> OnHandChanged;
