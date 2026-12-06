@@ -1,0 +1,33 @@
+:root {
+}
+
+.stat_text {
+    font-size: 4px;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+    color: rgb(255, 255, 255);
+    -unity-text-auto-size: best-fit 2px 5px;
+    text-overflow: clip;
+    width: 12px;
+    height: 12px;
+    max-width: initial;
+    max-height: initial;
+    padding-left: 2px;
+    padding-top: 2px;
+    padding-right: 2px;
+    padding-bottom: 2px;
+    margin-left: 1px;
+    margin-right: 1px;
+    margin-top: 1px;
+    margin-bottom: 1px;
+    -unity-text-outline-width: 0.1px;
+    -unity-text-outline-color: rgb(0, 0, 0);
+}
+
+.card_image {
+    position: absolute;
+    top: 0%;
+    right: 0%;
+    left: 0%;
+    bottom: 0%;
+}

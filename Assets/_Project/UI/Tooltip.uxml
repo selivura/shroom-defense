@@ -1,0 +1,11 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/Tooltip-styles.uss?fileID=7433441132597879392&amp;guid=4c850bb043e0f6c428fbf2c9f65e0271&amp;type=3#Tooltip-styles"/>
+    <ui:VisualElement name="Background" class="background" style="flex-grow: 1;">
+        <ui:VisualElement name="Top" class="title-section" style="flex-grow: 1; flex-direction: row;">
+            <ui:Label text="Label" name="Title" class="title-text"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="Main" class="main-section" style="flex-grow: 1;">
+            <ui:Label name="Description" class="main-text"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -44,6 +44,7 @@ namespace ShroomDefense.UI
         private void OnUIReolad(PanelRenderer panelRenderer, VisualElement rootElement, int version)
         {
             var popupLabel = rootElement.Q<Label>("PopupLabel");
+            //var background = rootElement.Q<VisualElement>("Background");
             popupLabel.SetBinding("text", new DataBinding
             {
                 dataSourcePath = new PropertyPath(nameof(PopupView.PopUpText))
@@ -52,6 +53,23 @@ namespace ShroomDefense.UI
             {
                 dataSourcePath = new PropertyPath(nameof(PopupView.PopUpColor))
             });
+            //background.SetBinding("style.border-left-color", new DataBinding
+            //{
+            //    dataSourcePath = new PropertyPath(nameof(PopupView.PopUpColor))
+            //});
+            //background.SetBinding("style.border-right-color", new DataBinding
+            //{
+            //    dataSourcePath = new PropertyPath(nameof(PopupView.PopUpColor))
+            //});
+            //background.SetBinding("style.border-top-color", new DataBinding
+            //{
+            //    dataSourcePath = new PropertyPath(nameof(PopupView.PopUpColor))
+            //});
+            //background.SetBinding("style.border-bottom-color", new DataBinding
+            //{
+            //    dataSourcePath = new PropertyPath(nameof(PopupView.PopUpColor))
+            //});
+            //background.dataSource = this;
             popupLabel.dataSource = this;
         }
     }

@@ -46,5 +46,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShroomDefense.Gameplay.UnitSpawnCard
   CardIcon: {fileID: -9217570320976690260, guid: e4ae5d4ff0af80947848fd2fb1680b07, type: 3}
   <ManaCost>k__BackingField: 1
+  <CardName>k__BackingField: Podosinovik
+  <Description>k__BackingField: No effect
   <Unit>k__BackingField: {fileID: 8217847914694762145, guid: 257c82fd7ae9d584ab29634cac641325, type: 3}
+  _attackStatType: {fileID: 11400000, guid: 083da34afcc63734bbdbce1ac20a85cf, type: 2}
   _targetSelectType: 0

@@ -1,3 +1,4 @@
+using ShroomDefense.UI;
 using UnityEngine;
 using VContainer;
 
@@ -6,7 +7,7 @@ namespace ShroomDefense.Gameplay
     public class HandCardDraggable : MonoBehaviour, IDraggable
     {
         [SerializeField] private int _cardIndex;
-        [SerializeField] private SpriteRenderer _iconRenderer;
+        [SerializeField] private CardViewModel _cardVM;
         private PlayerUIHandCardsController _handCardsController;
         private Card _card;
         private Vector3 _handLocalPosition;
@@ -30,10 +31,15 @@ namespace ShroomDefense.Gameplay
         {
             SetCardIndex(index);
             _card = card;
-            if (_iconRenderer != null)
-            {
-                _iconRenderer.sprite = card?.CardIcon;
-            }
+            _cardVM.ResourceCost = card.GetCurrentCost();
+            _cardVM.Attack = card.Attack;
+            _cardVM.Health = card.Health;
+            _cardVM.Sprite = card.CardIcon;
+            _cardVM.TooltipTitle = string.IsNullOrWhiteSpace(card.CardName) ? card.name : card.CardName;
+            string stats = $"Cost: {card.GetCurrentCost()}\nAttack: {card.Attack}\nHealth: {card.Health}";
+            _cardVM.TooltipDescription = string.IsNullOrWhiteSpace(card.Description)
+                ? stats
+                : $"{card.Description}\n\n{stats}";
         }
 
         public bool RepresentsCard(Card card)

@@ -17,9 +17,11 @@ namespace ShroomDefense.Composition
         [SerializeField][Required] private PlayerController _playerController;
         [SerializeField][Required] private PlayerUIHandCardsController _playerUIHandCardsController;
         [SerializeField][Required] private WaveController _waveController;
+        [SerializeField][Required] private TooltipManager _tooltipManager;
 
         protected override void Configure(IContainerBuilder builder)
         {
+            builder.RegisterComponent(_tooltipManager);
             builder.RegisterInstance(_cardFactory);
             builder.RegisterInstance(_unitFactory);
             builder.RegisterInstance(_popupFactory);
