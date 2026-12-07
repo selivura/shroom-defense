@@ -1,3 +1,4 @@
+using NaughtyAttributes;
 using UnityEngine;
 using VContainer;
 
@@ -6,6 +7,24 @@ namespace ShroomDefense.Gameplay
     public class UnitSpawnCard : Card
     {
         [field:SerializeField] public Unit Unit { get; private set; }
+
+        [Required]
+        [SerializeField] private StatType _attackStatType;
+
+        public override int Attack
+        {
+            get
+            {
+                if(Unit.StatController.Stats.TryGetValue(_attackStatType, out var stat))
+                {
+                    return Mathf.RoundToInt(stat.Value);
+                }
+                return 0;
+            }
+        }
+
+        public override int Health => Unit.CurrentHP;
+
         [field: SerializeField] public FieldTargetSelectType _targetSelectType = FieldTargetSelectType.Player;
         protected UnitFactory _unitFactory;
         protected BattleMap _map;

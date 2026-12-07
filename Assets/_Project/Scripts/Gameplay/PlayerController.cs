@@ -24,16 +24,35 @@ namespace ShroomDefense.Gameplay
         [SerializeField] [Required] private StatType _maxManaStatType;
         [SerializeField] private HeroTool _tool;
         private IObjectResolver _resolver;
+        [SerializeField] [Required] private StatType _maxHealthStatType;
 
         [field:SerializeField] public int CurrentMana { get; private set; } = 999;
         [field: SerializeField] public int StartHandSize { get; private set; } = 4;
 
 
         public IReadOnlyCollection<Card> Hand => _cardsInHand.AsReadOnly();
+        public HeroTool CurrentTool => _tool;
+        public int CardsRemainingInDeck => _currentDeck?.CardPrefabs.Count ?? 0;
 
         public int CurrentHP
         {
             get => _currentHP;
+        }
+
+        public int MaxHP
+        {
+            get
+            {
+                if (_maxHealthStatType == null)
+                {
+                    throw new NullReferenceException("Max health stat type is not assigned.");
+                }
+                if (!StatController.GetStatValue(_maxHealthStatType, out float maxHealth))
+                {
+                    throw new NullReferenceException("Max health stat type is not found in player's stat controller.");
+                }
+                return Mathf.RoundToInt(maxHealth);
+            }
         }
 
         public event Action<List<Card>> OnHandChanged;
@@ -170,7 +189,8 @@ namespace ShroomDefense.Gameplay
             }
 
             Card card = _cardsInHand[index];
-            if(CurrentMana < card.ManaCost)
+            int cardCost = card.GetCurrentCost();
+            if (CurrentMana < cardCost)
             {
                 return PlayerCardPlayResult.NotEnoughMana;
             }
@@ -180,7 +200,7 @@ namespace ShroomDefense.Gameplay
                 return PlayerCardPlayResult.Fail;
             }
 
-            CurrentMana -= card.ManaCost;
+            CurrentMana -= cardCost;
             _cardsInHand.RemoveAt(index);
             Destroy(card.gameObject);
             OnHandChanged?.Invoke(_cardsInHand);
@@ -189,13 +209,18 @@ namespace ShroomDefense.Gameplay
 
         public void DropCardFromHand(int index)
         {
-            if (_cardsInHand.Count <= index) return;
+            if (index < 0 || index >= _cardsInHand.Count) return;
+
+            Card card = _cardsInHand[index];
             _cardsInHand.RemoveAt(index);
+            Destroy(card.gameObject);
             OnHandChanged?.Invoke(_cardsInHand);
         }
 
         public void DropRandomCardFromHand()
         {
+            if (_cardsInHand.Count == 0) return;
+
             int randomIndex = UnityEngine.Random.Range(0, _cardsInHand.Count);
             DropCardFromHand(randomIndex);
         }
@@ -232,7 +257,12 @@ namespace ShroomDefense.Gameplay
                 Debug.LogWarning("Cannot use tool. It's not the player's turn.");
                 return;
             }
-            _tool.OnSuccessfullyUsed.AddListener(OnToolSuccessfulyUsed);
+            if (!_tool.CanUseTool())
+            {
+                return;
+            }
+
+            _tool.OnSuccessfullyUsed.AddListener(OnToolSuccessfullyUsed);
             _tool.OnCancelledUse.AddListener(OnToolCancelledUse);
             _tool.UseTool();
         }
@@ -242,17 +272,17 @@ namespace ShroomDefense.Gameplay
             _tool = _resolver.Instantiate(toolPrefab);
         }
 
-        private void OnToolSuccessfulyUsed()
+        private void OnToolSuccessfullyUsed()
         {
             CurrentMana -= _tool.ManaCost;
-            _tool.OnSuccessfullyUsed.RemoveListener(OnToolSuccessfulyUsed);
-            _tool.OnSuccessfullyUsed.RemoveListener(OnToolCancelledUse);
+            _tool.OnSuccessfullyUsed.RemoveListener(OnToolSuccessfullyUsed);
+            _tool.OnCancelledUse.RemoveListener(OnToolCancelledUse);
         }
 
         private void OnToolCancelledUse()
         {
-            _tool.OnSuccessfullyUsed.RemoveListener(OnToolSuccessfulyUsed);
-            _tool.OnSuccessfullyUsed.RemoveListener(OnToolCancelledUse);
+            _tool.OnSuccessfullyUsed.RemoveListener(OnToolSuccessfullyUsed);
+            _tool.OnCancelledUse.RemoveListener(OnToolCancelledUse);
         }
 
         private void Die()

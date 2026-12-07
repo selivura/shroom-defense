@@ -47,6 +47,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee79ac657c18b274b9cb498458d33e68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShroomDefense.Gameplay.HeroTool
+  <ToolName>k__BackingField: Hoe
+  <Icon>k__BackingField: {fileID: -860485041, guid: fcf5378bc0a439b41bbbdd10e20e62b2, type: 3}
+  <Description>k__BackingField: SACRIFICE and gain 3 mana.
   <ManaCost>k__BackingField: 2
   OnToolStartUse:
     m_PersistentCalls:
@@ -302,25 +305,13 @@ PrefabInstance:
       propertyPath: m_Name
       value: TargetSelector
       objectReference: {fileID: 0}
-    - target: {fileID: 1662247879815796727, guid: 70d3c6839d66e5f42a3fc805b35af87e, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1662247879815796727, guid: 70d3c6839d66e5f42a3fc805b35af87e, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1662247879815796727, guid: 70d3c6839d66e5f42a3fc805b35af87e, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
     - target: {fileID: 7547906693151127372, guid: 70d3c6839d66e5f42a3fc805b35af87e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.1864328
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7547906693151127372, guid: 70d3c6839d66e5f42a3fc805b35af87e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.77904606
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7547906693151127372, guid: 70d3c6839d66e5f42a3fc805b35af87e, type: 3}
       propertyPath: m_LocalPosition.z
@@ -354,10 +345,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7763464393435828600, guid: 70d3c6839d66e5f42a3fc805b35af87e, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 7482667652216324306, guid: 75f5f34dc1b5347e0b8351032682f224, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

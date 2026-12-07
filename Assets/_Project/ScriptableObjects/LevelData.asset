@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: LevelData
   m_EditorClassIdentifier: Assembly-CSharp::ShroomDefense.Gameplay.LevelData
   <RowsNumber>k__BackingField: 3
-  <FurthestEnemyColumn>k__BackingField: 3
+  <FurthestEnemyColumn>k__BackingField: 5
   <FurthestPlayerColumn>k__BackingField: -3
   _waves:
   - _unitPrefabs:

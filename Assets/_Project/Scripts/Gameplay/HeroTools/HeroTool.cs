@@ -5,6 +5,9 @@ namespace ShroomDefense.Gameplay
 {
     public class HeroTool : MonoBehaviour
     {
+        [field: SerializeField] public string ToolName { get; private set; } = "Tool";
+        [field: SerializeField] public Sprite Icon { get; private set; }
+        [field: SerializeField, TextArea] public string Description { get; private set; }
         [field: SerializeField] public int ManaCost { get; private set; } = 2;
 
         public UnityEvent OnToolStartUse;
@@ -15,6 +18,12 @@ namespace ShroomDefense.Gameplay
 
         public void UseTool()
         {
+            if (!CanUseTool())
+            {
+                return;
+            }
+
+            _isToolInUse = true;
             OnToolStartUse.Invoke();
         }
 

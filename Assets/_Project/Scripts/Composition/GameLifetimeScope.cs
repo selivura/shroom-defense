@@ -2,6 +2,7 @@ using NaughtyAttributes;
 using ShroomDefense.Gameplay;
 using ShroomDefense.UI;
 using UnityEngine;
+using UnityEngine.UIElements;
 using VContainer;
 using VContainer.Unity;
 
@@ -17,9 +18,13 @@ namespace ShroomDefense.Composition
         [SerializeField][Required] private PlayerController _playerController;
         [SerializeField][Required] private PlayerUIHandCardsController _playerUIHandCardsController;
         [SerializeField][Required] private WaveController _waveController;
+        [SerializeField][Required] private TooltipManager _tooltipManager;
+        [SerializeField][Required] private VisualTreeAsset _gameplayHudAsset;
+        [SerializeField][Required] private PanelSettings _panelSettings;
 
         protected override void Configure(IContainerBuilder builder)
         {
+            builder.RegisterComponent(_tooltipManager);
             builder.RegisterInstance(_cardFactory);
             builder.RegisterInstance(_unitFactory);
             builder.RegisterInstance(_popupFactory);
@@ -32,6 +37,14 @@ namespace ShroomDefense.Composition
             builder.RegisterInstance(_turnManager);
 
             builder.RegisterEntryPoint<GameComposer>(Lifetime.Singleton);
+            GameplayHUDController.Create(
+                transform,
+                _gameplayHudAsset,
+                _panelSettings,
+                _playerController,
+                _turnManager,
+                _waveController,
+                _tooltipManager);
         }
     }
 }

@@ -8,6 +8,11 @@ namespace ShroomDefense.Gameplay
         protected BattleMap battleMap;
         public Sprite CardIcon;
         [field: SerializeField] public int ManaCost { get; private set; } = 1;
+        [field: SerializeField] public string CardName { get; private set; }
+        [field: SerializeField, TextArea(2, 6)] public string Description { get; private set; }
+        public abstract int Attack { get; }
+        public abstract int Health { get; }
+
 
         [Inject]
         public void Construct(BattleMap battleMap)
@@ -19,6 +24,7 @@ namespace ShroomDefense.Gameplay
         {
             return ManaCost;
         }
+
     }
 
     public class CardTargetData

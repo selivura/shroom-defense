@@ -1,0 +1,44 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/GameplayHUD.uss?fileID=7433441132597879392&amp;guid=3927d8f81d344e6a9cdb86947a82bb40&amp;type=3#GameplayHUD"/>
+    <ui:VisualElement name="gameplayHud" picking-mode="Ignore" class="gameplay-hud">
+        <ui:VisualElement name="topPanel" class="hud-panel top-panel">
+            <ui:VisualElement class="turn-panel">
+                <ui:Label name="turnLabel" text="ENEMY TURN" class="turn-label"/>
+            </ui:VisualElement>
+            <ui:VisualElement class="waves-panel">
+                <ui:VisualElement class="wave-status">
+                    <ui:VisualElement name="waveIcons" class="wave-icons"/>
+                    <ui:Label name="wavesLeft" text="0 LEFT" class="waves-left"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Button name="menuButton" text="MENU" class="menu-button"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="playerPanel" class="hud-panel bottom-left-panel player-panel">
+            <ui:Button name="toolButton" class="tool-button player-tool-button">
+                <ui:VisualElement name="toolIcon" class="tool-icon">
+                    <ui:Image name="toolImage" class="tool-image"/>
+                    <ui:Image source="project://database/Assets/_Project/Graphics/HeroToolCard.png?fileID=2060140192&amp;guid=abe556843c9844e449a6b656ec11d50a&amp;type=3#HeroToolCard_Frame" class="tool-card-frame"/>
+                    <ui:Label name="toolCost" text="123" class="cost-badge tool-cost-badge"/>
+                </ui:VisualElement>
+            </ui:Button>
+            <ui:VisualElement class="health-row player-health-row">
+                <ui:ProgressBar name="healthBar" low-value="0" high-value="10" value="10" class="health-bar"/>
+            </ui:VisualElement>
+            <ui:VisualElement class="mana-row">
+                <ui:Label name="manaCount" text="" class="mana-count"/>
+                <ui:VisualElement name="manaIcons" class="mana-icons"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="deckPanel" class="hud-panel bottom-right-panel">
+            <ui:Button name="endTurnButton" text="END TURN" class="end-turn-button"/>
+            <ui:VisualElement class="deck-row">
+                <ui:VisualElement class="card-icon">
+                    <ui:VisualElement class="card-icon-mark"/>
+                    <ui:VisualElement class="card-icon-line"/>
+                </ui:VisualElement>
+                <ui:Label text="CARDS LEFT" class="panel-caption deck-caption"/>
+                <ui:Label name="deckCount" text="0" class="deck-count"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
