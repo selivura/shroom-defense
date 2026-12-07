@@ -1,402 +1,358 @@
 :root {
-	--hud-ink: #ffffff;
-	--hud-muted: #c8c8c8;
-	--hud-panel: #000000;
-	--hud-edge: #ffffff;
-	--hud-accent: #e0c779;
+    --hud-ink: rgb(255, 255, 255);
+    --hud-muted: rgb(200, 200, 200);
+    --hud-panel: rgb(0, 0, 0);
+    --hud-edge: rgb(255, 255, 255);
+    --hud-accent: rgb(224, 199, 121);
 }
 
 .gameplay-hud {
-	position: absolute;
-	left: 0;
-	top: 0;
-	right: 0;
-	bottom: 0;
-	color: var(--hud-ink);
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    color: var(--hud-ink);
 }
 
 .hud-panel {
-	position: absolute;
-	background-color: var(--hud-panel);
-	border-width: 1px;
-	border-color: var(--hud-edge);
-	border-radius: 0;
-	padding: 8px;
+    position: absolute;
+    background-color: var(--hud-panel);
+    border-width: 1px;
+    border-color: var(--hud-edge);
+    border-radius: 0;
+    padding: 8px;
 }
 
 .top-panel {
-	top: 0;
-	left: 0;
-	right: 0;
-	height: 56px;
-	flex-direction: row;
-	align-items: center;
-	justify-content: space-between;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 56px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
 }
 
 .turn-panel {
-	width: 30%;
-	flex-shrink: 0;
+    width: 30%;
+    flex-shrink: 0;
 }
 
 .panel-caption {
-	color: var(--hud-muted);
-	font-size: 8px;
-	-unity-font-style: bold;
-	letter-spacing: 1px;
+    color: var(--hud-muted);
+    font-size: 8px;
+    -unity-font-style: bold;
+    letter-spacing: 1px;
 }
 
 .turn-label {
-	margin-top: 1px;
-	color: var(--hud-ink);
-	font-size: 14px;
-	-unity-font-style: bold;
+    margin-top: 1px;
+    color: var(--hud-ink);
+    font-size: 14px;
+    -unity-font-style: bold;
 }
 
 .waves-panel {
-	position: absolute;
-	left: 25%;
-	right: 25%;
-	top: 0;
-	bottom: 0;
-	align-items: center;
-	justify-content: center;
+    position: absolute;
+    left: 25%;
+    right: 25%;
+    top: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
 }
 
 .wave-status {
-	flex-direction: row;
-	align-items: center;
-	justify-content: center;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
 }
 
 .wave-icons {
-	flex-direction: row;
-	align-items: center;
-	flex-wrap: wrap;
-	justify-content: center;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
 }
 
 .wave-icon {
-	width: 18px;
-	height: 18px;
-	margin-left: 2px;
-	margin-right: 2px;
-	align-items: center;
-	justify-content: center;
-	border-radius: 12px;
-	border-width: 1px;
-	border-color: #b6a770;
-	background-color: #4a503d;
-}
-
-.wave-cap {
-	width: 10px;
-	height: 6px;
-	border-radius: 8px 8px 3px 3px;
-	background-color: #c8ae69;
-}
-
-.wave-stem {
-	width: 4px;
-	height: 5px;
-	margin-top: 1px;
-	border-radius: 2px;
-	background-color: #eee2bd;
+    width: 18px;
+    height: 18px;
+    margin-left: 2px;
+    margin-right: 2px;
+    background-image: url("project://database/Assets/_Project/Graphics/OtherIcons.png?fileID=-1525501268&guid=84fbcb4a761d93d43bc1ed087036f48b&type=3#OtherIcons_Sword");
+    -unity-background-scale-mode: scale-to-fit;
+    -unity-background-image-tint-color: rgb(255, 0, 0);
 }
 
 .wave-icon.cleared {
-	border-color: #a4d17a;
-	background-color: #357344;
-}
-
-.wave-icon.cleared > .wave-cap {
-	background-color: #b9e395;
-}
-
-.wave-icon.cleared > .wave-stem {
-	background-color: #e2f0bd;
+    background-image: url("project://database/Assets/_Project/Graphics/OtherIcons.png?fileID=-804390359&guid=84fbcb4a761d93d43bc1ed087036f48b&type=3#OtherIcons_Checkmark");
+    -unity-background-image-tint-color: rgb(0, 255, 0);
 }
 
 .waves-left {
-	margin-left: 6px;
-	color: var(--hud-ink);
-	font-size: 9px;
-	-unity-font-style: bold;
-	-unity-text-align: middle-center;
+    margin-left: 6px;
+    color: var(--hud-ink);
+    font-size: 9px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
 }
 
 .menu-button,
 .end-turn-button {
-	min-height: 30px;
-	border-radius: 0;
-	border-width: 1px;
-	border-color: #ffffff;
-	background-color: #000000;
-	color: var(--hud-ink);
-	-unity-font-style: bold;
+    min-height: 30px;
+    border-radius: 0;
+    border-width: 1px;
+    border-color: rgb(255, 255, 255);
+    background-color: rgb(0, 0, 0);
+    color: var(--hud-ink);
+    -unity-font-style: bold;
 }
 
 .menu-button {
-	width: 70px;
-	flex-direction: row;
-	align-items: center;
-	justify-content: center;
+    width: 70px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
 }
 
 .menu-button:hover,
 .end-turn-button:hover {
-	background-color: #292929;
+    background-color: rgb(41, 41, 41);
 }
 
 .menu-icon {
-	margin-right: 4px;
-	font-size: 14px;
-	color: var(--hud-accent);
+    margin-right: 4px;
+    font-size: 14px;
+    color: var(--hud-accent);
 }
 
 .bottom-left-panel {
-	left: 0;
-	bottom: 0;
-	width: 188px;
-	align-items: flex-start;
+    left: 0;
+    bottom: 0;
+    width: 244.4px;
+    padding: 10.4px;
+    align-items: flex-start;
 }
 
 .tool-button {
-	align-self: stretch;
-	min-height: 62px;
-	margin-top: 4px;
-	margin-bottom: 8px;
-	padding: 6px;
-	flex-direction: row;
-	align-items: center;
-	justify-content: flex-start;
-	border-radius: 0;
-	border-width: 1px;
-	border-color: #ffffff;
-	background-color: #000000;
-	color: var(--hud-ink);
+    width: 128px;
+    height: 96px;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 0;
+    border-radius: 0;
+    border-width: 0;
+    background-color: rgb(0, 0, 0);
+    color: var(--hud-ink);
 }
 
 .tool-button:hover {
-	background-color: #292929;
+    background-color: rgb(41, 41, 41);
 }
 
 .tool-button:disabled {
-	background-color: #292929;
-	color: #a0a0a0;
-	opacity: 1;
+    background-color: rgb(0, 0, 0);
+    color: rgb(160, 160, 160);
+    opacity: 1;
 }
 
-.tool-button:disabled .cost-badge,
-.tool-button:disabled .tool-name,
-.tool-button:disabled .tool-description {
-	color: #a0a0a0;
+.tool-button:disabled .cost-badge {
+    color: rgb(160, 160, 160);
 }
 
 .tool-icon {
-	position: relative;
-	width: 44px;
-	height: 44px;
-	margin-right: 8px;
-	flex-shrink: 0;
-	align-items: center;
-	justify-content: center;
-	border-radius: 0;
-	background-color: #000000;
+    position: relative;
+    width: 128px;
+    height: 96px;
+    flex-shrink: 0;
+}
+
+.tool-card-background,
+.tool-image,
+.tool-card-frame {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
 }
 
 .tool-image {
-	display: none;
-	width: 100%;
-	height: 100%;
+    display: none;
 }
 
 .tool-image.visible {
-	display: flex;
+    display: flex;
 }
 
 .cost-badge {
-	position: absolute;
-	left: -5px;
-	top: -5px;
-	min-width: 16px;
-	height: 16px;
-	padding-left: 3px;
-	padding-right: 3px;
-	border-radius: 0;
-	background-color: #000000;
-	border-width: 1px;
-	border-color: #ffffff;
-	color: white;
-	font-size: 9px;
-	-unity-font-style: bold;
-	-unity-text-align: middle-center;
-}
-
-.tool-details {
-	flex-grow: 1;
-	min-width: 0;
-	align-items: flex-start;
-}
-
-.tool-name {
-	color: var(--hud-ink);
-	font-size: 10px;
-	-unity-font-style: bold;
-}
-
-.tool-description {
-	margin-top: 3px;
-	color: var(--hud-muted);
-	font-size: 8px;
-	white-space: normal;
-	overflow: hidden;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 24px;
+    height: 24px;
+    margin: 2px;
+    padding: 4px;
+    color: white;
+    font-size: 16px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    -unity-text-outline-width: 0.1px;
+    -unity-text-outline-color: rgb(0, 0, 0);
+    margin-top: 12px;
+    margin-left: 7px;
+    margin-bottom: 12px;
+    margin-right: 7px;
 }
 
 .health-row {
-	width: 100%;
-	flex-direction: row;
-	align-items: center;
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
 }
 
 .health-icon {
-	margin-right: 5px;
-	color: #e34b4b;
-	font-size: 14px;
-	-unity-font-style: bold;
+    margin-right: 5px;
+    color: rgb(227, 75, 75);
+    font-size: 14px;
+    -unity-font-style: bold;
 }
 
 .health-bar {
-	flex-grow: 1;
-	height: 16px;
-	border-radius: 0;
-	border-width: 1px;
-	border-color: #ffffff;
-	background-color: #000000;
-	color: #ffffff;
-	font-size: 9px;
-	-unity-font-style: bold;
+    flex-grow: 1;
+    height: 20.8px;
+    border-radius: 0;
+    border-width: 1px;
+    border-color: rgb(255, 255, 255);
+    background-color: rgb(0, 0, 0);
+    color: rgb(255, 255, 255);
+    font-size: 11.7px;
+    -unity-font-style: bold;
 }
 
 .health-bar .unity-progress-bar__background {
-	border-radius: 0;
-	border-width: 0;
-	background-color: #000000;
+    border-radius: 0;
+    border-width: 0;
+    background-color: rgb(0, 0, 0);
 }
 
 .health-bar .unity-progress-bar__progress {
-	margin: 1px;
-	border-radius: 0;
-	background-color: #55b85a;
+    margin: 1px;
+    border-radius: 0;
+    background-color: rgb(85, 184, 90);
 }
 
 .health-bar .unity-progress-bar__title {
-	color: #ffffff;
-	-unity-font-style: bold;
-	-unity-text-outline-color: #000000;
-	-unity-text-outline-width: 1px;
+    color: rgb(255, 255, 255);
+    -unity-font-style: bold;
+    -unity-text-outline-color: rgb(0, 0, 0);
+    -unity-text-outline-width: 1px;
 }
 
 .mana-row {
-	width: 100%;
-	min-height: 20px;
-	margin-top: 6px;
-	flex-direction: row;
-	align-items: center;
+    width: 100%;
+    min-height: 26px;
+    margin-top: 7.8px;
+    flex-direction: row;
+    align-items: center;
 }
 
 .mana-count {
-	display: none;
-	min-width: 22px;
-	margin-right: 5px;
-	color: #ffffff;
-	font-size: 11px;
-	-unity-font-style: bold;
+    display: none;
+    min-width: 28.6px;
+    margin-right: 6.5px;
+    color: rgb(255, 255, 255);
+    font-size: 14.3px;
+    -unity-font-style: bold;
 }
 
 .mana-count.visible {
-	display: flex;
+    display: flex;
 }
 
 .mana-icons {
-	flex-direction: row;
-	align-items: center;
+    flex-direction: row;
+    align-items: center;
 }
 
 .mana-icon {
-	width: 12px;
-	height: 15px;
-	margin-right: 3px;
-	border-width: 1px;
-	border-color: #b6e4f1;
-	border-radius: 50% 50% 50% 4px;
-	background-color: #46a8ca;
+    width: 15.6px;
+    height: 19.5px;
+    margin-right: 3.9px;
+    background-image: url("project://database/Assets/_Project/Graphics/OtherIcons.png?fileID=276070596&guid=84fbcb4a761d93d43bc1ed087036f48b&type=3#OtherIcons_tear");
+    -unity-background-scale-mode: scale-to-fit;
+    -unity-background-image-tint-color: rgb(0, 128, 255);
 }
 
 .mana-icons.mana-overflow > .mana-icon {
-	margin-right: -5px;
+    margin-right: -5px;
 }
 
 .bottom-right-panel {
-	right: 0;
-	bottom: 0;
-	width: 150px;
+    right: 0;
+    bottom: 0;
+    width: 195px;
+    padding: 10.4px;
 }
 
 .end-turn-button {
-	align-self: stretch;
-	height: 32px;
+    align-self: stretch;
+    height: 41.6px;
 }
 
 .end-turn-button:disabled {
-	background-color: #292929;
-	color: #a0a0a0;
-	opacity: 1;
+    background-color: rgb(41, 41, 41);
+    color: rgb(160, 160, 160);
+    opacity: 1;
 }
 
 .deck-row {
-	margin-top: 8px;
-	flex-direction: row;
-	align-items: center;
+    margin-top: 10.4px;
+    flex-direction: row;
+    align-items: center;
 }
 
 .card-icon {
-	width: 23px;
-	height: 29px;
-	margin-right: 6px;
-	align-items: center;
-	justify-content: center;
-	border-radius: 0;
-	border-width: 1px;
-	border-color: #ffffff;
-	background-color: #000000;
+    width: 29.9px;
+    height: 37.7px;
+    margin-right: 7.8px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0;
+    border-width: 1px;
+    border-color: rgb(255, 255, 255);
+    background-color: rgb(0, 0, 0);
 }
 
 .card-icon-mark {
-	width: 9px;
-	height: 9px;
-	margin-bottom: 3px;
-	border-radius: 0;
-	background-color: #ffffff;
+    width: 11.7px;
+    height: 11.7px;
+    margin-bottom: 3.9px;
+    border-radius: 0;
+    background-color: rgb(255, 255, 255);
 }
 
 .card-icon-line {
-	width: 12px;
-	height: 2px;
-	background-color: #ffffff;
+    width: 15.6px;
+    height: 2.6px;
+    background-color: rgb(255, 255, 255);
 }
 
 .deck-caption {
-	flex-grow: 1;
-	font-size: 8px;
-	letter-spacing: 0;
+    flex-grow: 1;
+    font-size: 10.4px;
+    letter-spacing: 0;
 }
 
 .deck-count {
-	min-width: 14px;
-	margin-left: 3px;
-	color: var(--hud-ink);
-	font-size: 14px;
-	-unity-font-style: bold;
-	-unity-text-align: middle-right;
+    min-width: 18.2px;
+    margin-left: 3.9px;
+    color: var(--hud-ink);
+    font-size: 18.2px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-right;
 }

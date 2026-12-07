@@ -112,22 +112,38 @@ namespace ShroomDefense.Gameplay
 
             foreach (UIDocument document in FindObjectsByType<UIDocument>())
             {
-                VisualElement root = document.rootVisualElement;
-                IPanel panel = root.panel;
-                if (panel == null)
+                if (IsPointerOverPanel(document.rootVisualElement, screenPosition))
                 {
-                    continue;
+                    return true;
                 }
+            }
 
-                Vector2 panelPosition = RuntimePanelUtils.ScreenToPanel(panel, screenPosition);
-                VisualElement pickedElement = panel.Pick(panelPosition);
-                if (pickedElement != null && pickedElement.pickingMode != PickingMode.Ignore)
+            foreach (PanelRenderer renderer in FindObjectsByType<PanelRenderer>())
+            {
+                VisualElement root = null;
+                PanelRenderer.VersionedUIReloadCallback callback = (panelRenderer, rootElement, version) => root = rootElement;
+                renderer.RegisterUIReloadCallback(callback);
+                renderer.UnregisterUIReloadCallback(callback);
+                if (IsPointerOverPanel(root, screenPosition))
                 {
                     return true;
                 }
             }
 
             return false;
+        }
+
+        private static bool IsPointerOverPanel(VisualElement root, Vector2 screenPosition)
+        {
+            IPanel panel = root != null ? root.panel : null;
+            if (panel == null)
+            {
+                return false;
+            }
+
+            Vector2 panelPosition = RuntimePanelUtils.ScreenToPanel(panel, screenPosition);
+            VisualElement pickedElement = panel.Pick(panelPosition);
+            return pickedElement != null && pickedElement.pickingMode != PickingMode.Ignore;
         }
 
         private void FinishDrag()

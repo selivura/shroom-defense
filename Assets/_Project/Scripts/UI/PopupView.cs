@@ -12,6 +12,8 @@ namespace ShroomDefense.UI
         [CreateProperty] public StyleColor PopUpColor = Color.white;
 
         [SerializeField] private float _moveY = 1;
+        [SerializeField] private float _moveDuration = 0.5f;
+        [SerializeField] private float _disappearDuration = 0.5f;
 
         Sequence _activeSequence;
 
@@ -26,9 +28,11 @@ namespace ShroomDefense.UI
 
         public void Animate()
         {
+            transform.localScale = Vector3.one;
             _activeSequence?.Kill();
             _activeSequence = DOTween.Sequence(this)
-                .Append(transform.DOMoveY(transform.position.y + _moveY, 0.5f))
+                .Append(transform.DOMoveY(transform.position.y + _moveY, _moveDuration))
+                .Append(transform.DOScale(Vector3.zero, _disappearDuration))
                 .AppendCallback(() => gameObject.SetActive(false));
         }
         private void OnEnable()

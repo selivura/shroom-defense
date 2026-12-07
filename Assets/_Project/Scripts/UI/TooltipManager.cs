@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace ShroomDefense.UI
 {
@@ -8,6 +9,7 @@ namespace ShroomDefense.UI
 
         private TooltipView _tooltip;
         private Object _currentOwner;
+        private PanelSettings _runtimeTooltipPanelSettings;
 
         private void Awake()
         {
@@ -19,6 +21,30 @@ namespace ShroomDefense.UI
 
             _tooltip = Instantiate(_tooltipPrefab);
             _tooltip.Hide();
+            if (_runtimeTooltipPanelSettings != null)
+            {
+                _tooltip.ConfigurePanelSettings(_runtimeTooltipPanelSettings);
+            }
+        }
+
+        public void ConfigurePanelSettings(PanelSettings panelSettings)
+        {
+            if (panelSettings == null)
+            {
+                throw new System.ArgumentNullException(nameof(panelSettings));
+            }
+            if (_runtimeTooltipPanelSettings != null)
+            {
+                Destroy(_runtimeTooltipPanelSettings);
+            }
+
+            _runtimeTooltipPanelSettings = Instantiate(panelSettings);
+            _runtimeTooltipPanelSettings.name = $"{panelSettings.name} Tooltip";
+            _runtimeTooltipPanelSettings.sortingOrder = panelSettings.sortingOrder + 1;
+            if (_tooltip != null)
+            {
+                _tooltip.ConfigurePanelSettings(_runtimeTooltipPanelSettings);
+            }
         }
 
         public void Show(Object owner, string title, string description, Transform reference)
@@ -54,6 +80,10 @@ namespace ShroomDefense.UI
             if (_tooltip != null)
             {
                 Destroy(_tooltip.gameObject);
+            }
+            if (_runtimeTooltipPanelSettings != null)
+            {
+                Destroy(_runtimeTooltipPanelSettings);
             }
         }
     }

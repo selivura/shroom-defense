@@ -10,13 +10,10 @@ namespace ShroomDefense.UI
         [SerializeField] private float _screenMargin = 8f;
 
         private PanelRenderer _panelRenderer;
-        private Renderer _renderer;
-        private Vector3 _initialScale;
         private VisualElement _rootElement;
+        private VisualElement _tooltipElement;
         private Label _titleLabel;
         private Label _descriptionLabel;
-        private Camera _camera;
-        private float _cameraDepth;
         private string _title = string.Empty;
         private string _description = string.Empty;
         private bool _isVisible;
@@ -24,9 +21,7 @@ namespace ShroomDefense.UI
         private void Awake()
         {
             _panelRenderer = GetComponent<PanelRenderer>();
-            _renderer = GetComponent<Renderer>();
-            _initialScale = transform.localScale;
-            if (_panelRenderer == null || _renderer == null)
+            if (_panelRenderer == null)
             {
                 Debug.LogError("Tooltip requires a PanelRenderer.", this);
             }
@@ -56,22 +51,23 @@ namespace ShroomDefense.UI
             }
         }
 
+        public void ConfigurePanelSettings(PanelSettings panelSettings)
+        {
+            if (panelSettings == null)
+            {
+                throw new System.ArgumentNullException(nameof(panelSettings));
+            }
+            if (_panelRenderer == null)
+            {
+                throw new System.InvalidOperationException("Tooltip requires a PanelRenderer.");
+            }
+
+            _panelRenderer.panelSettings = panelSettings;
+            _panelRenderer.sortingOrder = Mathf.CeilToInt(panelSettings.sortingOrder);
+        }
+
         public void Show(string title, string description, Transform reference)
         {
-            if (reference == null)
-            {
-                Debug.LogError("A reference transform is required to show a tooltip.", this);
-                return;
-            }
-
-            _camera = Camera.main;
-            if (_camera == null)
-            {
-                Debug.LogError("A MainCamera is required to position the tooltip.", this);
-                return;
-            }
-
-            _cameraDepth = _camera.WorldToScreenPoint(reference.position).z;
             _title = title ?? string.Empty;
             _description = description ?? string.Empty;
             _isVisible = true;
@@ -88,11 +84,12 @@ namespace ShroomDefense.UI
         private void OnUIReload(PanelRenderer panelRenderer, VisualElement rootElement, int version)
         {
             _rootElement = rootElement;
+            _tooltipElement = rootElement.Q<VisualElement>("Background");
             _titleLabel = rootElement.Q<Label>("Title");
             _descriptionLabel = rootElement.Q<Label>("Description");
-            if (_titleLabel == null || _descriptionLabel == null)
+            if (_tooltipElement == null || _titleLabel == null || _descriptionLabel == null)
             {
-                Debug.LogError("Tooltip UXML must contain Title and Description labels.", this);
+                Debug.LogError("Tooltip UXML must contain Background, Title, and Description elements.", this);
                 return;
             }
 
@@ -118,9 +115,9 @@ namespace ShroomDefense.UI
 
         private void SetRootVisibility()
         {
-            if (_rootElement != null)
+            if (_tooltipElement != null)
             {
-                _rootElement.style.display = _isVisible ? DisplayStyle.Flex : DisplayStyle.None;
+                _tooltipElement.style.display = _isVisible ? DisplayStyle.Flex : DisplayStyle.None;
             }
         }
 
@@ -139,7 +136,7 @@ namespace ShroomDefense.UI
 
         private void UpdatePosition()
         {
-            if (_camera == null || _renderer == null || Mouse.current == null)
+            if (Mouse.current == null || _tooltipElement == null || _rootElement?.panel == null)
             {
                 return;
             }
@@ -149,78 +146,63 @@ namespace ShroomDefense.UI
             {
                 screenBounds = new Rect(0f, 0f, Screen.width, Screen.height);
             }
-
             if (screenBounds.width <= 0f || screenBounds.height <= 0f)
             {
                 return;
             }
 
-            float availableWidth = Mathf.Max(1f, screenBounds.width - 2f * _screenMargin);
-            float availableHeight = Mathf.Max(1f, screenBounds.height - 2f * _screenMargin);
-            transform.localScale = _initialScale;
-            Vector2 halfExtents = GetScreenHalfExtents();
-            float scaleFactor = 1f;
-            if (halfExtents.x > 0f)
+            IPanel panel = _rootElement.panel;
+            Rect parentBounds = _rootElement.contentRect;
+            Vector2 safeTopLeft = ScreenToPanel(panel, new Vector2(screenBounds.xMin, screenBounds.yMax));
+            Vector2 safeBottomRight = ScreenToPanel(panel, new Vector2(screenBounds.xMax, screenBounds.yMin));
+            float minX = Mathf.Max(parentBounds.xMin, Mathf.Min(safeTopLeft.x, safeBottomRight.x));
+            float maxX = Mathf.Min(parentBounds.xMax, Mathf.Max(safeTopLeft.x, safeBottomRight.x));
+            float minY = Mathf.Max(parentBounds.yMin, Mathf.Min(safeTopLeft.y, safeBottomRight.y));
+            float maxY = Mathf.Min(parentBounds.yMax, Mathf.Max(safeTopLeft.y, safeBottomRight.y));
+
+            Vector2 pointerScreen = Mouse.current.position.ReadValue();
+            Vector2 pointerPanel = ScreenToPanel(panel, pointerScreen);
+            float cursorGap = _cursorOffset * (Screen.height / 1080f);
+            Vector2 gapX = ScreenToPanel(panel, pointerScreen + Vector2.right * cursorGap) - pointerPanel;
+            Vector2 gapY = ScreenToPanel(panel, pointerScreen + Vector2.up * cursorGap) - pointerPanel;
+            float gapPanelX = Mathf.Abs(gapX.x);
+            float gapPanelY = Mathf.Abs(gapY.y);
+            Vector2 marginPositionX = ScreenToPanel(panel, pointerScreen + Vector2.right * _screenMargin);
+            Vector2 marginPositionY = ScreenToPanel(panel, pointerScreen + Vector2.up * _screenMargin);
+            float marginX = Mathf.Abs(marginPositionX.x - pointerPanel.x);
+            float marginY = Mathf.Abs(marginPositionY.y - pointerPanel.y);
+            float width = _tooltipElement.layout.width;
+            float height = _tooltipElement.layout.height;
+            if (width <= 0f || height <= 0f)
             {
-                scaleFactor = Mathf.Min(scaleFactor, availableWidth / (2f * halfExtents.x));
+                return;
             }
 
-            if (halfExtents.y > 0f)
+            float left = pointerPanel.x + gapPanelX;
+            float top = pointerPanel.y - gapPanelY - height;
+            if (left + width + marginX > maxX)
             {
-                scaleFactor = Mathf.Min(scaleFactor, availableHeight / (2f * halfExtents.y));
+                left = pointerPanel.x - gapPanelX - width;
+            }
+            if (top < minY + marginY)
+            {
+                top = pointerPanel.y + gapPanelY;
             }
 
-            transform.localScale = _initialScale * Mathf.Clamp01(scaleFactor);
-            halfExtents = GetScreenHalfExtents();
-
-            Vector2 pointerPosition = Mouse.current.position.ReadValue();
-            float x = pointerPosition.x + _cursorOffset;
-            float y = pointerPosition.y + _cursorOffset;
-
-            if (x + halfExtents.x + _screenMargin > screenBounds.xMax)
-            {
-                x = pointerPosition.x - _cursorOffset;
-            }
-
-            if (y + halfExtents.y + _screenMargin > screenBounds.yMax)
-            {
-                y = pointerPosition.y - _cursorOffset;
-            }
-
-            float minPositionX = screenBounds.xMin + halfExtents.x + _screenMargin;
-            float maxPositionX = screenBounds.xMax - halfExtents.x - _screenMargin;
-            float minPositionY = screenBounds.yMin + halfExtents.y + _screenMargin;
-            float maxPositionY = screenBounds.yMax - halfExtents.y - _screenMargin;
-            x = minPositionX > maxPositionX ? screenBounds.center.x : Mathf.Clamp(x, minPositionX, maxPositionX);
-            y = minPositionY > maxPositionY ? screenBounds.center.y : Mathf.Clamp(y, minPositionY, maxPositionY);
-
-            transform.position = _camera.ScreenToWorldPoint(new Vector3(x, y, _cameraDepth));
+            float minLeft = minX + marginX;
+            float maxLeft = maxX - marginX - width;
+            float minTop = minY + marginY;
+            float maxTop = maxY - marginY - height;
+            left = minLeft > maxLeft ? (minX + maxX - width) * 0.5f : Mathf.Clamp(left, minLeft, maxLeft);
+            top = minTop > maxTop ? (minY + maxY - height) * 0.5f : Mathf.Clamp(top, minTop, maxTop);
+            _tooltipElement.style.left = left;
+            _tooltipElement.style.top = top;
         }
 
-        private Vector2 GetScreenHalfExtents()
+        private static Vector2 ScreenToPanel(IPanel panel, Vector2 screenPosition)
         {
-            Bounds worldBounds = _renderer.bounds;
-            Vector3 min = worldBounds.min;
-            Vector3 max = worldBounds.max;
-            float minX = float.PositiveInfinity;
-            float maxX = float.NegativeInfinity;
-            float minY = float.PositiveInfinity;
-            float maxY = float.NegativeInfinity;
-
-            for (int corner = 0; corner < 8; corner++)
-            {
-                Vector3 worldCorner = new Vector3(
-                    (corner & 1) == 0 ? min.x : max.x,
-                    (corner & 2) == 0 ? min.y : max.y,
-                    (corner & 4) == 0 ? min.z : max.z);
-                Vector3 screenCorner = _camera.WorldToScreenPoint(worldCorner);
-                minX = Mathf.Min(minX, screenCorner.x);
-                maxX = Mathf.Max(maxX, screenCorner.x);
-                minY = Mathf.Min(minY, screenCorner.y);
-                maxY = Mathf.Max(maxY, screenCorner.y);
-            }
-
-            return new Vector2(Mathf.Abs(maxX - minX) * 0.5f, Mathf.Abs(maxY - minY) * 0.5f);
+            screenPosition.y = Screen.height - screenPosition.y;
+            return RuntimePanelUtils.ScreenToPanel(panel, screenPosition);
         }
     }
 }

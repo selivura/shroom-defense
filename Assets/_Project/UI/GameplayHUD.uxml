@@ -13,18 +13,15 @@
             </ui:VisualElement>
             <ui:Button name="menuButton" text="MENU" class="menu-button"/>
         </ui:VisualElement>
-        <ui:VisualElement name="playerPanel" class="hud-panel bottom-left-panel">
-            <ui:Button name="toolButton" class="tool-button">
+        <ui:VisualElement name="playerPanel" class="hud-panel bottom-left-panel" style="width: 156px; align-items: center;">
+            <ui:Button name="toolButton" class="tool-button" style="width: 100%; align-items: center; margin-right: 0; margin-left: 0;">
                 <ui:VisualElement name="toolIcon" class="tool-icon">
                     <ui:Image name="toolImage" class="tool-image"/>
-                    <ui:Label name="toolCost" text="0" class="cost-badge"/>
-                </ui:VisualElement>
-                <ui:VisualElement class="tool-details">
-                    <ui:Label name="toolName" text="TOOL" class="tool-name"/>
-                    <ui:Label name="toolDescription" text="" class="tool-description"/>
+                    <ui:Image source="project://database/Assets/_Project/Graphics/HeroToolCard.png?fileID=2060140192&amp;guid=abe556843c9844e449a6b656ec11d50a&amp;type=3#HeroToolCard_Frame" class="tool-card-frame"/>
+                    <ui:Label name="toolCost" text="123" class="cost-badge" style="top: auto; right: auto; position: relative;"/>
                 </ui:VisualElement>
             </ui:Button>
-            <ui:VisualElement class="health-row">
+            <ui:VisualElement class="health-row" style="align-self: center;">
                 <ui:ProgressBar name="healthBar" low-value="0" high-value="10" value="10" class="health-bar"/>
             </ui:VisualElement>
             <ui:VisualElement class="mana-row">

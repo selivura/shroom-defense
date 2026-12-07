@@ -11,13 +11,12 @@ namespace ShroomDefense.Gameplay
         private PlayerController _playerController;
         private TurnManager _turnManager;
         private WaveController _waveController;
-        private UIDocument _document;
+        private PanelRenderer _panelRenderer;
+        private bool _isBound;
 
         private Button _toolButton;
         private Button _endTurnButton;
         private Label _turnLabel;
-        private Label _toolName;
-        private Label _toolDescription;
         private Label _toolCost;
         private Image _toolImage;
         private Label _manaCount;
@@ -37,56 +36,33 @@ namespace ShroomDefense.Gameplay
         private int _lastWaveCount = int.MinValue;
         private int _lastTurn = int.MinValue;
         private int _lastToolCost = int.MinValue;
-        private string _lastToolName;
-        private string _lastToolDescription;
         private Sprite _lastToolIcon;
 
-        public void Initialize(PlayerController playerController, TurnManager turnManager, WaveController waveController, UIDocument document)
+        public void Initialize(PlayerController playerController, TurnManager turnManager, WaveController waveController, PanelRenderer panelRenderer)
         {
             _playerController = playerController != null ? playerController : throw new ArgumentNullException(nameof(playerController));
             _turnManager = turnManager != null ? turnManager : throw new ArgumentNullException(nameof(turnManager));
             _waveController = waveController != null ? waveController : throw new ArgumentNullException(nameof(waveController));
-            _document = document != null ? document : throw new ArgumentNullException(nameof(document));
+            _panelRenderer = panelRenderer != null ? panelRenderer : throw new ArgumentNullException(nameof(panelRenderer));
         }
 
         private void OnEnable()
         {
-            if (_document == null)
+            if (_panelRenderer == null)
             {
                 throw new InvalidOperationException("Gameplay HUD was enabled before it was initialized.");
             }
 
-            VisualElement root = _document.rootVisualElement;
-            if (root == null)
-            {
-                throw new InvalidOperationException("Gameplay HUD document has no root visual element.");
-            }
-
-            _toolButton = RequireElement<Button>(root, "toolButton");
-            _endTurnButton = RequireElement<Button>(root, "endTurnButton");
-            _turnLabel = RequireElement<Label>(root, "turnLabel");
-            _toolName = RequireElement<Label>(root, "toolName");
-            _toolDescription = RequireElement<Label>(root, "toolDescription");
-            _toolCost = RequireElement<Label>(root, "toolCost");
-            _toolImage = RequireElement<Image>(root, "toolImage");
-            _toolImage.scaleMode = ScaleMode.ScaleToFit;
-            _manaCount = RequireElement<Label>(root, "manaCount");
-            _wavesLeft = RequireElement<Label>(root, "wavesLeft");
-            _deckCount = RequireElement<Label>(root, "deckCount");
-            _healthBar = RequireElement<ProgressBar>(root, "healthBar");
-            _manaIcons = RequireElement<VisualElement>(root, "manaIcons");
-            _waveIcons = RequireElement<VisualElement>(root, "waveIcons");
-
-            _toolButton.clicked += OnToolButtonClicked;
-            _endTurnButton.clicked += OnEndTurnButtonClicked;
+            _panelRenderer.RegisterUIReloadCallback(OnUIReload);
             _turnManager.OnTurnChanged.AddListener(OnTurnChanged);
-            BuildManaIcons();
-            BuildWaveIcons();
-            Refresh();
         }
 
         private void OnDisable()
         {
+            if (_panelRenderer != null)
+            {
+                _panelRenderer.UnregisterUIReloadCallback(OnUIReload);
+            }
             if (_toolButton != null)
             {
                 _toolButton.clicked -= OnToolButtonClicked;
@@ -99,16 +75,62 @@ namespace ShroomDefense.Gameplay
             {
                 _turnManager.OnTurnChanged.RemoveListener(OnTurnChanged);
             }
+
+            _isBound = false;
+        }
+
+        private void OnUIReload(PanelRenderer panelRenderer, VisualElement root, int version)
+        {
+            if (root == null || root.childCount == 0)
+            {
+                return;
+            }
+
+            if (_toolButton != null)
+            {
+                _toolButton.clicked -= OnToolButtonClicked;
+            }
+            if (_endTurnButton != null)
+            {
+                _endTurnButton.clicked -= OnEndTurnButtonClicked;
+            }
+
+            _toolButton = RequireElement<Button>(root, "toolButton");
+            _endTurnButton = RequireElement<Button>(root, "endTurnButton");
+            _turnLabel = RequireElement<Label>(root, "turnLabel");
+            _toolCost = RequireElement<Label>(root, "toolCost");
+            _toolImage = RequireElement<Image>(root, "toolImage");
+            _toolImage.scaleMode = ScaleMode.ScaleToFit;
+            _manaCount = RequireElement<Label>(root, "manaCount");
+            _wavesLeft = RequireElement<Label>(root, "wavesLeft");
+            _deckCount = RequireElement<Label>(root, "deckCount");
+            _healthBar = RequireElement<ProgressBar>(root, "healthBar");
+            _manaIcons = RequireElement<VisualElement>(root, "manaIcons");
+            _waveIcons = RequireElement<VisualElement>(root, "waveIcons");
+
+            _toolButton.clicked += OnToolButtonClicked;
+            _endTurnButton.clicked += OnEndTurnButtonClicked;
+            BuildManaIcons();
+            BuildWaveIcons();
+            ResetCachedValues();
+            _isBound = true;
+            Refresh();
         }
 
         private void OnTurnChanged(TurnType turn)
         {
-            RefreshTurn(turn);
+            if (_isBound)
+            {
+                RefreshTurn(turn);
+            }
         }
 
         private void Update()
         {
-            Refresh();
+            if (_isBound)
+            {
+                Refresh();
+            }
         }
 
         private void OnToolButtonClicked()
@@ -130,21 +152,29 @@ namespace ShroomDefense.Gameplay
 
         private void BuildWaveIcons()
         {
+            _waveIcons.Clear();
             int waveCount = _waveController.LevelData.Waves.Count;
             _waveIconElements = new VisualElement[waveCount];
             for (int i = 0; i < waveCount; i++)
             {
                 var icon = new VisualElement();
                 icon.AddToClassList("wave-icon");
-                var cap = new VisualElement();
-                cap.AddToClassList("wave-cap");
-                var stem = new VisualElement();
-                stem.AddToClassList("wave-stem");
-                icon.Add(cap);
-                icon.Add(stem);
                 _waveIcons.Add(icon);
                 _waveIconElements[i] = icon;
             }
+        }
+
+        private void ResetCachedValues()
+        {
+            _lastMana = int.MinValue;
+            _lastHealth = int.MinValue;
+            _lastMaxHealth = int.MinValue;
+            _lastDeckCount = int.MinValue;
+            _lastWaveIndex = int.MinValue;
+            _lastWaveCount = int.MinValue;
+            _lastTurn = int.MinValue;
+            _lastToolCost = int.MinValue;
+            _lastToolIcon = null;
         }
 
         private void Refresh()
@@ -239,22 +269,14 @@ namespace ShroomDefense.Gameplay
         private void RefreshTool()
         {
             HeroTool tool = _playerController.CurrentTool;
-            string toolName = tool != null && !string.IsNullOrWhiteSpace(tool.ToolName)
-                ? tool.ToolName.ToUpperInvariant()
-                : tool != null ? tool.GetType().Name.ToUpperInvariant() : "NO TOOL";
-            string description = tool != null ? tool.Description : string.Empty;
             Sprite icon = tool != null ? tool.Icon : null;
             int cost = tool != null ? tool.ManaCost : 0;
-            if (toolName != _lastToolName || cost != _lastToolCost || description != _lastToolDescription || icon != _lastToolIcon)
+            if (cost != _lastToolCost || icon != _lastToolIcon)
             {
-                _toolName.text = toolName;
-                _toolDescription.text = description;
                 _toolCost.text = tool != null ? cost.ToString() : string.Empty;
                 _toolImage.sprite = icon;
                 _toolImage.EnableInClassList("visible", icon != null);
-                _lastToolName = toolName;
                 _lastToolCost = cost;
-                _lastToolDescription = description;
                 _lastToolIcon = icon;
             }
 

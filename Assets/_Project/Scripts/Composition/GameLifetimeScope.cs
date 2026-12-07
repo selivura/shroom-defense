@@ -1,4 +1,3 @@
-using System;
 using NaughtyAttributes;
 using ShroomDefense.Gameplay;
 using ShroomDefense.UI;
@@ -38,31 +37,14 @@ namespace ShroomDefense.Composition
             builder.RegisterInstance(_turnManager);
 
             builder.RegisterEntryPoint<GameComposer>(Lifetime.Singleton);
-            CreateGameplayHUD();
-        }
-
-        private void CreateGameplayHUD()
-        {
-            if (_gameplayHudAsset == null)
-            {
-                throw new InvalidOperationException("Gameplay HUD visual tree asset is not assigned.");
-            }
-            if (_panelSettings == null)
-            {
-                throw new InvalidOperationException("Gameplay HUD panel settings are not assigned.");
-            }
-
-            var hudObject = new GameObject("Gameplay HUD");
-            hudObject.SetActive(false);
-            hudObject.transform.SetParent(transform, false);
-
-            var document = hudObject.AddComponent<UIDocument>();
-            document.panelSettings = _panelSettings;
-            document.visualTreeAsset = _gameplayHudAsset;
-
-            var hudView = hudObject.AddComponent<GameplayHUDView>();
-            hudView.Initialize(_playerController, _turnManager, _waveController, document);
-            hudObject.SetActive(true);
+            GameplayHUDController.Create(
+                transform,
+                _gameplayHudAsset,
+                _panelSettings,
+                _playerController,
+                _turnManager,
+                _waveController,
+                _tooltipManager);
         }
     }
 }
