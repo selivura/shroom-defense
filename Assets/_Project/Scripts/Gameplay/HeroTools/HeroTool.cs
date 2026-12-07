@@ -18,6 +18,12 @@ namespace ShroomDefense.Gameplay
 
         public void UseTool()
         {
+            if (!CanUseTool())
+            {
+                return;
+            }
+
+            _isToolInUse = true;
             OnToolStartUse.Invoke();
         }
 

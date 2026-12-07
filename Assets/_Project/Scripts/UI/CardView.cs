@@ -60,7 +60,11 @@ namespace ShroomDefense.UI
 
         private void OnUIReload(PanelRenderer panelRenderer, VisualElement rootElement, int version)
         {
-            if (_vm == null) return;
+            if (rootElement == null || _vm == null) return;
+
+            rootElement.pickingMode = PickingMode.Ignore;
+            rootElement.Query<VisualElement>().ForEach(element => element.pickingMode = PickingMode.Ignore);
+
             var resourceCostLabel = rootElement.Q<Label>("ResourceCost");
             var attackLabel = rootElement.Q<Label>("Attack");
             var healthLabel = rootElement.Q<Label>("Health");

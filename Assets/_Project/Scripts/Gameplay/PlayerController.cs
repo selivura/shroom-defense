@@ -189,7 +189,8 @@ namespace ShroomDefense.Gameplay
             }
 
             Card card = _cardsInHand[index];
-            if(CurrentMana < card.ManaCost)
+            int cardCost = card.GetCurrentCost();
+            if (CurrentMana < cardCost)
             {
                 return PlayerCardPlayResult.NotEnoughMana;
             }
@@ -199,7 +200,7 @@ namespace ShroomDefense.Gameplay
                 return PlayerCardPlayResult.Fail;
             }
 
-            CurrentMana -= card.ManaCost;
+            CurrentMana -= cardCost;
             _cardsInHand.RemoveAt(index);
             Destroy(card.gameObject);
             OnHandChanged?.Invoke(_cardsInHand);
@@ -208,13 +209,18 @@ namespace ShroomDefense.Gameplay
 
         public void DropCardFromHand(int index)
         {
-            if (_cardsInHand.Count <= index) return;
+            if (index < 0 || index >= _cardsInHand.Count) return;
+
+            Card card = _cardsInHand[index];
             _cardsInHand.RemoveAt(index);
+            Destroy(card.gameObject);
             OnHandChanged?.Invoke(_cardsInHand);
         }
 
         public void DropRandomCardFromHand()
         {
+            if (_cardsInHand.Count == 0) return;
+
             int randomIndex = UnityEngine.Random.Range(0, _cardsInHand.Count);
             DropCardFromHand(randomIndex);
         }
@@ -251,7 +257,12 @@ namespace ShroomDefense.Gameplay
                 Debug.LogWarning("Cannot use tool. It's not the player's turn.");
                 return;
             }
-            _tool.OnSuccessfullyUsed.AddListener(OnToolSuccessfulyUsed);
+            if (!_tool.CanUseTool())
+            {
+                return;
+            }
+
+            _tool.OnSuccessfullyUsed.AddListener(OnToolSuccessfullyUsed);
             _tool.OnCancelledUse.AddListener(OnToolCancelledUse);
             _tool.UseTool();
         }
@@ -261,17 +272,17 @@ namespace ShroomDefense.Gameplay
             _tool = _resolver.Instantiate(toolPrefab);
         }
 
-        private void OnToolSuccessfulyUsed()
+        private void OnToolSuccessfullyUsed()
         {
             CurrentMana -= _tool.ManaCost;
-            _tool.OnSuccessfullyUsed.RemoveListener(OnToolSuccessfulyUsed);
-            _tool.OnSuccessfullyUsed.RemoveListener(OnToolCancelledUse);
+            _tool.OnSuccessfullyUsed.RemoveListener(OnToolSuccessfullyUsed);
+            _tool.OnCancelledUse.RemoveListener(OnToolCancelledUse);
         }
 
         private void OnToolCancelledUse()
         {
-            _tool.OnSuccessfullyUsed.RemoveListener(OnToolSuccessfulyUsed);
-            _tool.OnSuccessfullyUsed.RemoveListener(OnToolCancelledUse);
+            _tool.OnSuccessfullyUsed.RemoveListener(OnToolSuccessfullyUsed);
+            _tool.OnCancelledUse.RemoveListener(OnToolCancelledUse);
         }
 
         private void Die()

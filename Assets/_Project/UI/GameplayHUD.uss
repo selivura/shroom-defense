@@ -136,6 +136,22 @@
     align-items: flex-start;
 }
 
+.player-panel {
+    width: 156px;
+    align-items: center;
+}
+
+.player-tool-button {
+    width: 100%;
+    align-items: center;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.player-health-row {
+    align-self: center;
+}
+
 .tool-button {
     width: 128px;
     height: 96px;
@@ -189,8 +205,14 @@
     display: flex;
 }
 
+.tool-cost-badge {
+    position: relative;
+    top: auto;
+    right: auto;
+}
+
 .cost-badge {
-    position: absolute;
+    position: relative;
     top: 0;
     right: 0;
     width: 24px;
