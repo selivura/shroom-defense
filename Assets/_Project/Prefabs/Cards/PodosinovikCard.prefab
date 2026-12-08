@@ -47,7 +47,7 @@ MonoBehaviour:
   CardIcon: {fileID: -9217570320976690260, guid: 73fccb8bd0bf9ff4ea210757c0ae4d46, type: 3}
   <ManaCost>k__BackingField: 1
   <CardName>k__BackingField: Podosinovik
-  <Description>k__BackingField: No effect
+  MechanicDescription: {fileID: 11400000, guid: a1000000000000000000000000000001, type: 2}
   <Unit>k__BackingField: {fileID: 8217847914694762145, guid: 257c82fd7ae9d584ab29634cac641325, type: 3}
   _attackStatType: {fileID: 11400000, guid: 083da34afcc63734bbdbce1ac20a85cf, type: 2}
   _targetSelectType: 0

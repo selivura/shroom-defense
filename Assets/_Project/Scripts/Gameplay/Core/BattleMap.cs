@@ -56,6 +56,7 @@ namespace ShroomDefense.Gameplay
             row.Units[coordinates.x] = unit;
 
             unit.transform.position = MapToWorldPos(new Vector2Int(coordinates.x, coordinates.y));
+            unit.OnPlaced();
         }
 
         public bool ClearCell(Vector2Int position)

@@ -18,13 +18,18 @@ namespace ShroomDefense
 
         public void Start()
         {
+            if (_deckBuilder.IsLevelCompletionPending)
+            {
+                _deckBuilder.CompleteLevel();
+            }
+
             _deckBuilder.DraftCardsDummy();
             UniTask.Create(() => LoadIntoGameplay());
         }
 
         private async UniTask LoadIntoGameplay()
         {
-            await SceneManager.UnloadSceneAsync("Deckbuild").ToUniTask();
+            await SceneManager.UnloadSceneAsync("DeckBuild").ToUniTask();
             await SceneManager.LoadSceneAsync("Gameplay", LoadSceneMode.Additive).ToUniTask();
         }
     }

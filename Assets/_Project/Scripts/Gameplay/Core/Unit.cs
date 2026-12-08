@@ -14,9 +14,11 @@ namespace ShroomDefense.Gameplay
         [SerializeField] private int _currentHP = 5;
         [SerializeField] private float _delayBetweenActions = 0.5f;
         [field: SerializeField] public StatController StatController;
+        public MechanicDescription MechanicDescription;
         private List<UnitComponent> _unitComponents = new();
         private IObjectResolver _resolver;
         private bool _isShielded;
+        private bool _hasBeenPlaced;
         private Vector2Int _position;
         private bool _isPositionDirty = true;
         protected BattleMap _battleMap;
@@ -87,8 +89,21 @@ namespace ShroomDefense.Gameplay
                 return;
             }
             _resolver.Inject(component);
-            UniTask.Void(() => component.InitializeComponent(this));
+            component.InitializeComponent(this);
             _unitComponents.Add(component);
+            if (_hasBeenPlaced)
+            {
+                UniTask.Void(() => component.OnUnitInitialize());
+            }
+        }
+
+        internal void OnPlaced()
+        {
+            _hasBeenPlaced = true;
+            foreach (var component in _unitComponents)
+            {
+                UniTask.Void(() => component.OnUnitInitialize());
+            }
         }
 
         /// <summary>
@@ -100,7 +115,7 @@ namespace ShroomDefense.Gameplay
             foreach (var component in _unitComponents)
             {
                 await UniTask.WaitForSeconds(component.DelayBeforeAction);
-                await component.DoComponentAction();
+                await component.OnUnitExecuteAction();
                 await UniTask.WaitForSeconds(component.DelayAfterAction);
             }
             OnAfterExecutingActions.Invoke();

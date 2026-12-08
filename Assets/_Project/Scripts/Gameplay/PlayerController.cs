@@ -56,7 +56,8 @@ namespace ShroomDefense.Gameplay
         }
 
         public event Action<List<Card>> OnHandChanged;
-
+        public event Action OnDefeated;
+        public bool IsDefeated { get; private set; }
 
         [Inject]
         public void Construct(IObjectResolver resolver, DeckbuildResults persDeck, BattleMap map, TurnManager turnManager, CardFactory cardFactory)
@@ -109,6 +110,11 @@ namespace ShroomDefense.Gameplay
 
         public void TakeDamage(Damage damage)
         {
+            if (damage.Source is Unit source && source.Position.x < 0)
+            {
+                return;
+            }
+
             _currentHP -= damage.Amount;
             if(_currentHP <= 0)
             {
@@ -287,7 +293,14 @@ namespace ShroomDefense.Gameplay
 
         private void Die()
         {
+            if (IsDefeated)
+            {
+                return;
+            }
+
+            IsDefeated = true;
             Debug.Log("Player has died. GAME OVER.");
+            OnDefeated?.Invoke();
         }
     }
 

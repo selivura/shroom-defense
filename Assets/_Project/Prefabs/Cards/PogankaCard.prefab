@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8769851556056643884
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4868091886081414243}
+  - component: {fileID: 7791085980776778525}
+  m_Layer: 0
+  m_Name: PogankaCard
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4868091886081414243
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8769851556056643884}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7791085980776778525
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8769851556056643884}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e8b2e9d988c6d24ca61f81853d5511e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Gameplay::ShroomDefense.Gameplay.UnitSpawnCard
+  CardIcon: {fileID: -9217570320976690260, guid: 0ad81048e71cb864095fc9d945528624, type: 3}
+  <ManaCost>k__BackingField: 1
+  <CardName>k__BackingField: Poganka
+  MechanicDescription: {fileID: 11400000, guid: a100000000000000000000000000000c, type: 2}
+  <Unit>k__BackingField: {fileID: 1055548882620247451, guid: 6db41492e4509ea49acd6690d288a014, type: 3}
+  _attackStatType: {fileID: 11400000, guid: 083da34afcc63734bbdbce1ac20a85cf, type: 2}
+  _targetSelectType: 0

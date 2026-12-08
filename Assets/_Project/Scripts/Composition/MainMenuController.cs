@@ -68,7 +68,7 @@ namespace ShroomDefense.Composition
 
         private async UniTask StartGameAsync()
         {
-            await SceneManager.LoadSceneAsync("Deckbuild", LoadSceneMode.Additive).ToUniTask();
+            await SceneManager.LoadSceneAsync("DeckBuild", LoadSceneMode.Additive).ToUniTask();
             await SceneManager.UnloadSceneAsync(gameObject.scene).ToUniTask();
         }
 

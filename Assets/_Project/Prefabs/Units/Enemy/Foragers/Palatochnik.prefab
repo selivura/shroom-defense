@@ -57,6 +57,10 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8681361497523067876, guid: 5484524ca6f67d94483125512d1f4c41, type: 3}
+      propertyPath: MechanicDescription
+      value: 
+      objectReference: {fileID: 11400000, guid: b288fcc136e6fb548a6da42d1a430ff9, type: 2}
+    - target: {fileID: 8681361497523067876, guid: 5484524ca6f67d94483125512d1f4c41, type: 3}
       propertyPath: StatController.Stats.Array.data[0].value._baseValue
       value: 3
       objectReference: {fileID: 0}
@@ -70,14 +74,14 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 5363612275122745021, guid: 5484524ca6f67d94483125512d1f4c41, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1959595120769953009}
+      addedObject: {fileID: 9053697642528680074}
   m_SourcePrefab: {fileID: 100100000, guid: 5484524ca6f67d94483125512d1f4c41, type: 3}
 --- !u!1 &3331431571095993347 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5363612275122745021, guid: 5484524ca6f67d94483125512d1f4c41, type: 3}
   m_PrefabInstance: {fileID: 7229684427564978878}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1959595120769953009
+--- !u!114 &9053697642528680074
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -86,9 +90,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 3331431571095993347}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2f2bd003a87bdc34798478ab5d041af5, type: 3}
+  m_Script: {fileID: 11500000, guid: a24c40a8ebb080a4bb21bdeba564be9d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShroomDefense.Gameplay.HealEnemyTeamUnitComponent
+  m_EditorClassIdentifier: Gameplay::ShroomDefense.Gameplay.HealEveryoneOnMyTeamUnitComponent
   DelayBeforeAction: 0
   DelayAfterAction: 0.1
   _autoExecuteActionOn: 1

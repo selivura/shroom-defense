@@ -64,10 +64,18 @@ PrefabInstance:
       propertyPath: OnBeforeExecutingActions.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 7437406538700329548, guid: 32903612c352ae34495cd5f7fbe15ab8, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -9217570320976690260, guid: 0ad81048e71cb864095fc9d945528624, type: 3}
     - target: {fileID: 8050393210091718728, guid: 32903612c352ae34495cd5f7fbe15ab8, type: 3}
       propertyPath: m_Name
       value: Poganka
       objectReference: {fileID: 0}
+    - target: {fileID: 6750255117481278737, guid: 32903612c352ae34495cd5f7fbe15ab8, type: 3}
+      propertyPath: MechanicDescription
+      value:
+      objectReference: {fileID: 11400000, guid: a100000000000000000000000000000c, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

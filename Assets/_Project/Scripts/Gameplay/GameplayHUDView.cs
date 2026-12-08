@@ -1,5 +1,7 @@
 using System;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 namespace ShroomDefense.Gameplay
@@ -25,6 +27,14 @@ namespace ShroomDefense.Gameplay
         private ProgressBar _healthBar;
         private VisualElement _manaIcons;
         private VisualElement _waveIcons;
+        private VisualElement _outcomeOverlay;
+        private Label _outcomeLabel;
+        private Button _nextLevelButton;
+        private Button _quitGameButton;
+        private Button _retryButton;
+        private Button _mainMenuButton;
+        private bool _isOutcomeShown;
+        private bool _isTransitioning;
         private VisualElement[] _manaIconElements;
         private VisualElement[] _waveIconElements;
 
@@ -55,6 +65,8 @@ namespace ShroomDefense.Gameplay
 
             _panelRenderer.RegisterUIReloadCallback(OnUIReload);
             _turnManager.OnTurnChanged.AddListener(OnTurnChanged);
+            _waveController.LevelCompleted += OnLevelCompleted;
+            _playerController.OnDefeated += OnPlayerDefeated;
         }
 
         private void OnDisable()
@@ -75,7 +87,16 @@ namespace ShroomDefense.Gameplay
             {
                 _turnManager.OnTurnChanged.RemoveListener(OnTurnChanged);
             }
+            if (_waveController != null)
+            {
+                _waveController.LevelCompleted -= OnLevelCompleted;
+            }
+            if (_playerController != null)
+            {
+                _playerController.OnDefeated -= OnPlayerDefeated;
+            }
 
+            UnbindOutcomeButtons();
             _isBound = false;
         }
 
@@ -94,6 +115,7 @@ namespace ShroomDefense.Gameplay
             {
                 _endTurnButton.clicked -= OnEndTurnButtonClicked;
             }
+            UnbindOutcomeButtons();
 
             _toolButton = RequireElement<Button>(root, "toolButton");
             _endTurnButton = RequireElement<Button>(root, "endTurnButton");
@@ -107,14 +129,35 @@ namespace ShroomDefense.Gameplay
             _healthBar = RequireElement<ProgressBar>(root, "healthBar");
             _manaIcons = RequireElement<VisualElement>(root, "manaIcons");
             _waveIcons = RequireElement<VisualElement>(root, "waveIcons");
+            _outcomeOverlay = RequireElement<VisualElement>(root, "outcomeOverlay");
+            _outcomeLabel = RequireElement<Label>(root, "outcomeLabel");
+            _nextLevelButton = RequireElement<Button>(root, "nextLevelButton");
+            _quitGameButton = RequireElement<Button>(root, "quitGameButton");
+            _retryButton = RequireElement<Button>(root, "retryButton");
+            _mainMenuButton = RequireElement<Button>(root, "mainMenuButton");
 
             _toolButton.clicked += OnToolButtonClicked;
             _endTurnButton.clicked += OnEndTurnButtonClicked;
+            _nextLevelButton.clicked += OnNextLevelClicked;
+            _quitGameButton.clicked += OnQuitGameClicked;
+            _retryButton.clicked += OnRetryClicked;
+            _mainMenuButton.clicked += OnMainMenuClicked;
+            _outcomeOverlay.style.display = DisplayStyle.None;
+            _isOutcomeShown = false;
+            _isTransitioning = false;
             BuildManaIcons();
             BuildWaveIcons();
             ResetCachedValues();
             _isBound = true;
             Refresh();
+            if (_waveController.IsCompleted)
+            {
+                OnLevelCompleted();
+            }
+            else if (_playerController.IsDefeated)
+            {
+                OnPlayerDefeated();
+            }
         }
 
         private void OnTurnChanged(TurnType turn)
@@ -141,6 +184,109 @@ namespace ShroomDefense.Gameplay
         private void OnEndTurnButtonClicked()
         {
             _playerController.EndTurn();
+        }
+
+        private void OnLevelCompleted()
+        {
+            bool isFinalLevel = _waveController.IsFinalLevel;
+            ShowOutcome(isFinalLevel ? "GAME COMPLETE" : "VICTORY", true, isFinalLevel);
+        }
+
+        private void OnPlayerDefeated()
+        {
+            ShowOutcome("DEFEAT", false, false);
+        }
+
+        private void ShowOutcome(string title, bool isVictory, bool isFinalLevel)
+        {
+            if (_isOutcomeShown || !_isBound)
+            {
+                return;
+            }
+
+            _isOutcomeShown = true;
+            _turnManager.StopGame();
+            _outcomeLabel.text = title;
+            _nextLevelButton.style.display = isVictory && !isFinalLevel ? DisplayStyle.Flex : DisplayStyle.None;
+            _quitGameButton.style.display = isVictory && !isFinalLevel ? DisplayStyle.Flex : DisplayStyle.None;
+            _retryButton.style.display = isVictory ? DisplayStyle.None : DisplayStyle.Flex;
+            _mainMenuButton.style.display = !isVictory || isFinalLevel ? DisplayStyle.Flex : DisplayStyle.None;
+            _outcomeOverlay.style.display = DisplayStyle.Flex;
+        }
+
+        private void OnNextLevelClicked()
+        {
+            if (!_isTransitioning)
+            {
+                _isTransitioning = true;
+                LoadDeckBuildAsync().Forget();
+            }
+        }
+
+        private void OnQuitGameClicked()
+        {
+            Application.Quit();
+        }
+
+        private void OnRetryClicked()
+        {
+            if (!_isTransitioning)
+            {
+                _isTransitioning = true;
+                ReloadGameplayAsync().Forget();
+            }
+        }
+
+        private void OnMainMenuClicked()
+        {
+            if (!_isTransitioning)
+            {
+                _isTransitioning = true;
+                _waveController.ResetRunProgress();
+                ReturnToMainMenuAsync().Forget();
+            }
+        }
+
+        private async UniTask LoadDeckBuildAsync()
+        {
+            await SceneManager.LoadSceneAsync("DeckBuild", LoadSceneMode.Additive).ToUniTask();
+            await SceneManager.UnloadSceneAsync(gameObject.scene).ToUniTask();
+        }
+
+        private async UniTask ReloadGameplayAsync()
+        {
+            await SceneManager.LoadSceneAsync("Gameplay", LoadSceneMode.Additive).ToUniTask();
+            await SceneManager.UnloadSceneAsync(gameObject.scene).ToUniTask();
+        }
+
+        private async UniTask ReturnToMainMenuAsync()
+        {
+            await SceneManager.LoadSceneAsync("MainMenu", LoadSceneMode.Additive).ToUniTask();
+            await SceneManager.UnloadSceneAsync(gameObject.scene).ToUniTask();
+        }
+
+        private void UnbindOutcomeButtons()
+        {
+            if (_nextLevelButton != null)
+            {
+                _nextLevelButton.clicked -= OnNextLevelClicked;
+                _nextLevelButton = null;
+            }
+            if (_quitGameButton != null)
+            {
+                _quitGameButton.clicked -= OnQuitGameClicked;
+                _quitGameButton = null;
+            }
+            if (_retryButton != null)
+            {
+                _retryButton.clicked -= OnRetryClicked;
+                _retryButton = null;
+            }
+            if (_mainMenuButton != null)
+            {
+                _mainMenuButton.clicked -= OnMainMenuClicked;
+                _mainMenuButton = null;
+            }
         }
 
         private void BuildManaIcons()
