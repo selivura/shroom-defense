@@ -56,11 +56,17 @@ namespace ShroomDefense.Gameplay
             }
             if (unit.StatController.GetStat(_maxHPStatType, out ownMaxHealthStat))
             {
+                float hpDifference = maxHP - ownMaxHealthStat.Value;
+
                 _maxHPModifier
                     .WithValue(maxHP - ownMaxHealthStat.Value)
                     .WithSource(unit);
 
                 ownMaxHealthStat.AddModifier(_maxHPModifier);
+                if (hpDifference > 0)
+                {
+                    unit.Heal(Mathf.RoundToInt(hpDifference));
+                }
             } 
         }
     }

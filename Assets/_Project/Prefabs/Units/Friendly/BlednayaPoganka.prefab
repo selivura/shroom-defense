@@ -53,6 +53,10 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6750255117481278737, guid: 32903612c352ae34495cd5f7fbe15ab8, type: 3}
+      propertyPath: MechanicDescription
+      value: 
+      objectReference: {fileID: 11400000, guid: a1000000000000000000000000000002, type: 2}
+    - target: {fileID: 6750255117481278737, guid: 32903612c352ae34495cd5f7fbe15ab8, type: 3}
       propertyPath: StatController.Stats.Array.data[0].value._baseValue
       value: 3
       objectReference: {fileID: 0}
@@ -68,12 +72,32 @@ PrefabInstance:
       propertyPath: m_Name
       value: BlednayaPoganka
       objectReference: {fileID: 0}
-    - target: {fileID: 6750255117481278737, guid: 32903612c352ae34495cd5f7fbe15ab8, type: 3}
-      propertyPath: MechanicDescription
-      value:
-      objectReference: {fileID: 11400000, guid: a1000000000000000000000000000002, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8050393210091718728, guid: 32903612c352ae34495cd5f7fbe15ab8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4870449494415912408}
   m_SourcePrefab: {fileID: 100100000, guid: 32903612c352ae34495cd5f7fbe15ab8, type: 3}
+--- !u!1 &3339904492352449709 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8050393210091718728, guid: 32903612c352ae34495cd5f7fbe15ab8, type: 3}
+  m_PrefabInstance: {fileID: 4747080466398307557}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4870449494415912408
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3339904492352449709}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fba74e472c553d24c91e771d985ebd1b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Gameplay::ShroomDefense.Gameplay.SelfDamageUnitComponent
+  DelayBeforeAction: 0
+  DelayAfterAction: 0.1
+  _autoExecuteActionOn: 1
+  _damageAmount: 2

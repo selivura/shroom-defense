@@ -820,7 +820,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c13df6a80ccd8f47ba40ba43db5d702, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShroomDefense.Gameplay.WaveController
-  LevelData: {fileID: 11400000, guid: ed60a366ca3a99a43b6306a63ba9d7bf, type: 2}
+  LevelData: {fileID: 11400000, guid: cc96b3ce567033443bccc390b50bf296, type: 2}
   <CurrentWaveIndex>k__BackingField: 0
   _delayBetweenSpawns: 0.05
 --- !u!1660057539 &9223372036854775807

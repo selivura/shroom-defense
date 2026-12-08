@@ -34,6 +34,7 @@ namespace ShroomDefense.Gameplay
             {
                 _maxHPModifier.WithValue(otherMushroomsCount).WithSource(unit);
                 ownMaxHealthStat.AddModifier(_maxHPModifier);
+                unit.Heal(otherMushroomsCount);
             }
         }
     }

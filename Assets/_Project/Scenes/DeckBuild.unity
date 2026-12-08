@@ -215,7 +215,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShroomDefense.Gameplay.DeckBuilder
   _database: {fileID: 11400000, guid: 872793f6315a0ca458139acab9c0ce90, type: 2}
   _heroToolsDB: {fileID: 11400000, guid: cd4d929a8db02a445a7cf4b00fce7afa, type: 2}
-  _draftedDeckSize: 10
+  _draftedDeckSize: 15
   _levels:
   - {fileID: 11400000, guid: cc96b3ce567033443bccc390b50bf296, type: 2}
   - {fileID: 11400000, guid: faa862fc1e91fe2408601b8c78d7a657, type: 2}

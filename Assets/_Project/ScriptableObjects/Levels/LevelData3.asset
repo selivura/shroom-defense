@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: LevelData3
   m_EditorClassIdentifier: Assembly-CSharp::ShroomDefense.Gameplay.LevelData
   <RowsNumber>k__BackingField: 3
-  <FurthestEnemyColumn>k__BackingField: 3
+  <FurthestEnemyColumn>k__BackingField: 5
   <FurthestPlayerColumn>k__BackingField: -3
   _waves:
   - _unitPrefabs:
@@ -36,9 +36,8 @@ MonoBehaviour:
     - {fileID: 2030731902418323802, guid: 9bde17c938b6f95409031a46c3eab35d, type: 3}
     <WaveDuration>k__BackingField: 2
   - _unitPrefabs:
-    - {fileID: 2030731902418323802, guid: 75c492c13a35e1348b6ee6595e850f60, type: 3}
+    - {fileID: 2030731902418323802, guid: 3dfbb3239dc3677458c1ea3c08aae9c1, type: 3}
     - {fileID: 2030731902418323802, guid: 5b09f8b1c1f1f6c4388c0723f25349f9, type: 3}
-    - {fileID: 0}
     - {fileID: 2030731902418323802, guid: 522cda9fd2e2ca14397af5ced7e31101, type: 3}
     - {fileID: 2030731902418323802, guid: 522cda9fd2e2ca14397af5ced7e31101, type: 3}
     <WaveDuration>k__BackingField: 2
