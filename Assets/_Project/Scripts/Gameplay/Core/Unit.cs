@@ -14,6 +14,7 @@ namespace ShroomDefense.Gameplay
         [SerializeField] private int _currentHP = 5;
         [SerializeField] private float _delayBetweenActions = 0.5f;
         [field: SerializeField] public StatController StatController;
+        [field: SerializeField] public StatType _maxHpStatType;
         public MechanicDescription MechanicDescription;
         private List<UnitComponent> _unitComponents = new();
         private IObjectResolver _resolver;
@@ -70,6 +71,12 @@ namespace ShroomDefense.Gameplay
             _battleMap = map;
             _resolver = resolver;
             _statistics = statistics;
+
+            if (StatController.GetStatValue(_maxHpStatType, out float value))
+            {
+                _currentHP = Mathf.RoundToInt(value);
+            }
+
             var unitComponents = GetComponents<UnitComponent>().ToList();
             foreach (var component in unitComponents)
             {
@@ -100,6 +107,7 @@ namespace ShroomDefense.Gameplay
         internal void OnPlaced()
         {
             _hasBeenPlaced = true;
+
             foreach (var component in _unitComponents)
             {
                 UniTask.Void(() => component.OnUnitInitialize());
@@ -175,9 +183,18 @@ namespace ShroomDefense.Gameplay
         {
             if (CurrentHP <= 0)
             {
-                return; 
+                return;
             }
-            _currentHP += amount;
+            if (StatController.GetStatValue(_maxHpStatType, out float maxHpValue))
+            {
+                int maxHp = Mathf.RoundToInt(maxHpValue);
+                _currentHP = Mathf.Min(_currentHP + amount, maxHp);
+            }
+            else
+            {
+                _currentHP += amount; 
+            }
+
             OnTakeHeal.Invoke(amount);
         }
 

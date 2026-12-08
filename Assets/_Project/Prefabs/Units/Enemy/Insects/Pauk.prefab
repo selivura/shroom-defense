@@ -61,6 +61,10 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8681361497523067876, guid: 5484524ca6f67d94483125512d1f4c41, type: 3}
+      propertyPath: MechanicDescription
+      value: 
+      objectReference: {fileID: 11400000, guid: bc8d4e7e945e5f2439ee17d5ef837fd7, type: 2}
+    - target: {fileID: 8681361497523067876, guid: 5484524ca6f67d94483125512d1f4c41, type: 3}
       propertyPath: StatController.Stats.Array.data[0].value._baseValue
       value: 5
       objectReference: {fileID: 0}

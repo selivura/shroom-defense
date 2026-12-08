@@ -1,5 +1,6 @@
 using Cysharp.Threading.Tasks;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using VContainer;
 
@@ -38,6 +39,10 @@ namespace ShroomDefense.Gameplay
             }
             _statModifier.WithSource(unit);
             targetUnit.StatController.AddModifierToAllStatsOfTypes(_buffedStatTypes, _statModifier);
+            if (_buffedStatTypes.Any(type => type.DisplayName.Replace(" ", "").Equals("MaxHealth", System.StringComparison.OrdinalIgnoreCase)))
+            {
+                targetUnit.Heal(Mathf.RoundToInt(_statModifier.Value));
+            }
         }
     }
 }
