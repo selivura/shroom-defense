@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/_Project/Scenes/Core.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   - enabled: 1
+    path: Assets/_Project/Scenes/MainMenu.unity
+    guid: 8b07f3a31941eaf46925029ac06abae9
+  - enabled: 1
     path: Assets/_Project/Scenes/DeckBuild.unity
     guid: b68fee4f97558dd4aaf1fed7546ba14c
   - enabled: 1

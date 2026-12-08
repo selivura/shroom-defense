@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/MainMenu.uss?fileID=7433441132597879392&amp;guid=b847d582357749e389039673f365b6b2&amp;type=3#MainMenu"/>
+    <ui:VisualElement name="mainMenu" class="main-menu">
+        <ui:VisualElement name="menuPanel" class="menu-panel">
+            <ui:Label name="titleLabel" text="SHROOM DEFENSE" class="menu-title"/>
+            <ui:VisualElement name="menuActions" class="menu-actions">
+                <ui:Button name="playButton" text="PLAY" class="menu-button play-button"/>
+                <ui:Button name="quitButton" text="QUIT" class="menu-button quit-button"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

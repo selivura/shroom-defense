@@ -1,0 +1,74 @@
+:root {
+    --menu-ink: rgb(255, 255, 255);
+    --menu-muted: rgb(200, 200, 200);
+    --menu-panel: rgb(0, 0, 0);
+    --menu-edge: rgb(255, 255, 255);
+    --menu-accent: rgb(224, 199, 121);
+}
+
+.main-menu {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(12, 12, 12);
+    color: var(--menu-ink);
+}
+
+.menu-panel {
+    width: 420px;
+    max-width: 90%;
+    align-items: center;
+    padding-top: 40px;
+    padding-right: 32px;
+    padding-bottom: 36px;
+    padding-left: 32px;
+    border-width: 1px;
+    border-color: var(--menu-edge);
+    background-color: var(--menu-panel);
+}
+
+.menu-title {
+    color: var(--menu-ink);
+    font-size: 30px;
+    -unity-font-style: bold;
+    letter-spacing: 2px;
+    -unity-text-align: middle-center;
+}
+
+.menu-subtitle {
+    margin-top: 8px;
+    color: var(--menu-muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+    -unity-text-align: middle-center;
+}
+
+.menu-actions {
+    width: 220px;
+    max-width: 100%;
+    margin-top: 36px;
+}
+
+.menu-button {
+    min-height: 48px;
+    margin-top: 6px;
+    margin-bottom: 6px;
+    border-radius: 0;
+    border-width: 1px;
+    border-color: var(--menu-edge);
+    background-color: var(--menu-panel);
+    color: var(--menu-ink);
+    font-size: 16px;
+    -unity-font-style: bold;
+}
+
+.menu-button:hover {
+    background-color: rgb(41, 41, 41);
+}
+
+.play-button {
+}

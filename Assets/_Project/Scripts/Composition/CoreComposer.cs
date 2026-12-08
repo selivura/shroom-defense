@@ -10,7 +10,7 @@ namespace ShroomDefense.Composition
     {
         public void Start()
         {
-            UniTask.Create(() => SceneManager.LoadSceneAsync("Deckbuild", LoadSceneMode.Additive).ToUniTask());
+            UniTask.Create(() => SceneManager.LoadSceneAsync("MainMenu", LoadSceneMode.Additive).ToUniTask());
         }
     }
 }
