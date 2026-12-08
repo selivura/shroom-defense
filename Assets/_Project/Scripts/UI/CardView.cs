@@ -85,7 +85,7 @@ namespace ShroomDefense.UI
                 dataSourcePath = new PropertyPath(nameof(CardViewModel.Health))
             });
 
-            spriteImage.SetBinding("image", new DataBinding
+            spriteImage.SetBinding("source", new DataBinding
             {
                 dataSourcePath = new PropertyPath(nameof(CardViewModel.Sprite))
             });

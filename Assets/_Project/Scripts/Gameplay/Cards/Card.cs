@@ -9,7 +9,7 @@ namespace ShroomDefense.Gameplay
         public Sprite CardIcon;
         [field: SerializeField] public int ManaCost { get; private set; } = 1;
         [field: SerializeField] public string CardName { get; private set; }
-        [field: SerializeField, TextArea(2, 6)] public string Description { get; private set; }
+        public MechanicDescription MechanicDescription;
         public abstract int Attack { get; }
         public abstract int Health { get; }
 

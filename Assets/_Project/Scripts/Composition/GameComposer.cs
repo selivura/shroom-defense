@@ -34,12 +34,6 @@ namespace ShroomDefense.Composition
             _battleMap.MinBounds = new Vector2Int(_waveController.LevelData.FurthestPlayerColumn, 0);
             _battleMap.GenerateMap();
 
-            Debug.Log("3");
-            await UniTask.WaitForSeconds(1);
-            Debug.Log("2");
-            await UniTask.WaitForSeconds(1);
-            Debug.Log("1");
-            await UniTask.WaitForSeconds(1);
             await _turnManager.StartGame();
         }
     }

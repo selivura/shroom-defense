@@ -40,5 +40,16 @@
                 <ui:Label name="deckCount" text="0" class="deck-count"/>
             </ui:VisualElement>
         </ui:VisualElement>
+        <ui:VisualElement name="outcomeOverlay" class="outcome-overlay" picking-mode="Position">
+            <ui:VisualElement class="outcome-panel">
+                <ui:Label name="outcomeLabel" text="VICTORY" class="outcome-label"/>
+                <ui:VisualElement class="outcome-actions">
+                    <ui:Button name="nextLevelButton" text="NEXT LEVEL" class="outcome-button"/>
+                    <ui:Button name="quitGameButton" text="QUIT GAME" class="outcome-button"/>
+                    <ui:Button name="retryButton" text="RETRY" class="outcome-button"/>
+                    <ui:Button name="mainMenuButton" text="MAIN MENU" class="outcome-button"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

@@ -37,9 +37,10 @@ namespace ShroomDefense.Gameplay
             _cardVM.Sprite = card.CardIcon;
             _cardVM.TooltipTitle = string.IsNullOrWhiteSpace(card.CardName) ? card.name : card.CardName;
             string stats = $"Cost: {card.GetCurrentCost()}\nAttack: {card.Attack}\nHealth: {card.Health}";
-            _cardVM.TooltipDescription = string.IsNullOrWhiteSpace(card.Description)
+            string mechanicDescription = card.MechanicDescription != null ? card.MechanicDescription.Description : string.Empty;
+            _cardVM.TooltipDescription = string.IsNullOrWhiteSpace(mechanicDescription)
                 ? stats
-                : $"{card.Description}\n\n{stats}";
+                : $"{mechanicDescription}\n\n{stats}";
         }
 
         public bool RepresentsCard(Card card)

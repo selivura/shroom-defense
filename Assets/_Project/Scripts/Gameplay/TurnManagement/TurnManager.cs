@@ -21,6 +21,7 @@ namespace ShroomDefense.Gameplay
         private const float MinimumEnemyTurnDuration = 1f;
 
         private BattleMap _battleMap;
+        private bool _isGameOver;
         [field:SerializeField] [field:ReadOnly] public TurnType CurrentTurn { get; private set; } = TurnType.EnemyAdvance;
         public UnityEvent<TurnType> OnTurnChanged;
 
@@ -40,14 +41,33 @@ namespace ShroomDefense.Gameplay
 
         public async UniTask StartGame()
         {
+            if (_isGameOver)
+            {
+                return;
+            }
+
             float enemyTurnStartedAt = Time.time;
             await AdvanceEnemy();
+            if (_isGameOver)
+            {
+                return;
+            }
+
             await WaitForMinimumEnemyTurnDuration(enemyTurnStartedAt);
             SetTurn(TurnType.PlayerAdvance);
         }
 
+        public void StopGame()
+        {
+            _isGameOver = true;
+        }
+
         public void FinishPlayerAdvance()
         {
+            if (_isGameOver)
+            {
+                return;
+            }
             if (CurrentTurn != TurnType.PlayerAdvance)
             {
                 Debug.LogWarning("FinishPlayerAdvance called when not in PlayerAdvance turn!");
@@ -59,9 +79,24 @@ namespace ShroomDefense.Gameplay
         private async UniTask ExecuteTurnCycle()
         {
             await ExecutePlayerTurn();
+            if (_isGameOver)
+            {
+                return;
+            }
+
             float enemyTurnStartedAt = Time.time;
             await ExecuteEnemyTurn();
+            if (_isGameOver)
+            {
+                return;
+            }
+
             await AdvanceEnemy();
+            if (_isGameOver)
+            {
+                return;
+            }
+
             await WaitForMinimumEnemyTurnDuration(enemyTurnStartedAt);
             SetTurn(TurnType.PlayerAdvance);
         }
@@ -83,6 +118,11 @@ namespace ShroomDefense.Gameplay
 
         private async UniTask AdvanceEnemy()
         {
+            if (_isGameOver)
+            {
+                return;
+            }
+
             SetTurn(TurnType.EnemyAdvance);
             List<AdvanceUnitComponent> unitsToAdvance = new List<AdvanceUnitComponent>();
             foreach (var row in _battleMap.Rows)
@@ -101,21 +141,40 @@ namespace ShroomDefense.Gameplay
             }
             foreach (var unit in unitsToAdvance)
             {
+                if (_isGameOver)
+                {
+                    return;
+                }
+
                 await unit.Advance();
                 await UniTask.WaitForSeconds(_delayBetweenAdvances);
             }
+            if (_isGameOver)
+            {
+                return;
+            }
+
             await _waveController.AdvanceWaves();
             Debug.Log("Enemy advanced...");
         }
 
         private async UniTask ExecuteEnemyTurn()
         {
+            if (_isGameOver)
+            {
+                return;
+            }
+
             SetTurn(TurnType.EnemyExecute);
             foreach (var row in _battleMap.Rows)
             {
                 var unitsSnapshot = new Dictionary<int, Unit>(row.Units);
                 foreach (var pair in unitsSnapshot)
                 {
+                    if (_isGameOver)
+                    {
+                        return;
+                    }
                     if (pair.Key <= 0)
                     {
                         continue;
