@@ -52,6 +52,10 @@ PrefabInstance:
       propertyPath: _currentHP
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7437406538700329548, guid: 32903612c352ae34495cd5f7fbe15ab8, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -9217570320976690260, guid: 0f07cb731cefb274b8c0488a3d518e68, type: 3}
     - target: {fileID: 8050393210091718728, guid: 32903612c352ae34495cd5f7fbe15ab8, type: 3}
       propertyPath: m_Name
       value: Trufel
