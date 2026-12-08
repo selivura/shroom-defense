@@ -8,10 +8,10 @@ namespace ShroomDefense.Gameplay
     public class VictimUnitComponent : UnitComponent
     {
         [SerializeField] private UnitComponent _effectToExecuteOnSuccess;
-        private BattleMap _battleMap;
+        private StatisticsServer _statistics;
         [Inject]
-        public void Construct(BattleMap battleMap) { 
-            _battleMap = battleMap; 
+        public void Construct(StatisticsServer statistics) {
+            _statistics = statistics; 
         }
         public override async UniTask DoComponentAction()
         {
@@ -27,7 +27,7 @@ namespace ShroomDefense.Gameplay
                 return;
             }
             targetUnit.Instakill(new Damage(unit, 0));
-            _battleMap.RegisterVictim();
+            _statistics.RegisterVictim();
             await _effectToExecuteOnSuccess.DoComponentAction();
         }
     }

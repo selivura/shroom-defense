@@ -59,13 +59,15 @@ namespace ShroomDefense.Gameplay
         public UnityEvent OnDamageAbsorbed;
         public UnityEvent<int> OnTakeDamage;
         public UnityEvent<int> OnTakeHeal;
-
+        
+        private StatisticsServer _statistics;
 
         [Inject]
-        public void Construct(BattleMap map, IObjectResolver resolver)
+        public void Construct(BattleMap map, IObjectResolver resolver, StatisticsServer statistics)
         {
             _battleMap = map;
             _resolver = resolver;
+            _statistics = statistics;
             var unitComponents = GetComponents<UnitComponent>().ToList();
             foreach (var component in unitComponents)
             {
@@ -128,7 +130,7 @@ namespace ShroomDefense.Gameplay
 
         private void Die()
         {
-            _battleMap.OnUnitDied(Position);
+            _statistics.OnUnitDied(Position);
             _battleMap.ClearCell(Position);
             gameObject.SetActive(false);
             OnUnitDeath.Invoke();

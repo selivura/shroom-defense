@@ -24,6 +24,8 @@ namespace ShroomDefense.Composition
 
         protected override void Configure(IContainerBuilder builder)
         {
+            builder.Register<StatisticsServer>(Lifetime.Singleton);
+
             builder.RegisterComponent(_tooltipManager);
             builder.RegisterInstance(_cardFactory);
             builder.RegisterInstance(_unitFactory);

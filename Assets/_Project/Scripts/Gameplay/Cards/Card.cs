@@ -13,11 +13,13 @@ namespace ShroomDefense.Gameplay
         public abstract int Attack { get; }
         public abstract int Health { get; }
 
+        protected StatisticsServer statistics;
 
         [Inject]
-        public void Construct(BattleMap battleMap)
+        public void Construct(BattleMap battleMap, StatisticsServer statisticsServer)
         {
             this.battleMap = battleMap;
+            statistics = statisticsServer;
         }
         public abstract bool ExecuteAction(CardTargetData target);
         public virtual int GetCurrentCost()
