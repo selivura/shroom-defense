@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5eb2f2c1960d8e42b3d072e5b6f52c1, type: 3}
+  m_Name: LevelData2
+  m_EditorClassIdentifier: Assembly-CSharp::ShroomDefense.Gameplay.LevelData
+  <RowsNumber>k__BackingField: 3
+  <FurthestEnemyColumn>k__BackingField: 3
+  <FurthestPlayerColumn>k__BackingField: -3
+  _waves:
+  - _unitPrefabs:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 2030731902418323802, guid: 1599ae6af93208c4eb6fb0e1ef7e2b89, type: 3}
+    <WaveDuration>k__BackingField: 1
+  - _unitPrefabs:
+    - {fileID: 2030731902418323802, guid: 1599ae6af93208c4eb6fb0e1ef7e2b89, type: 3}
+    - {fileID: 2030731902418323802, guid: 1e27f814cb71eb7498ed06cf7bb86c70, type: 3}
+    - {fileID: 2030731902418323802, guid: 75c492c13a35e1348b6ee6595e850f60, type: 3}
+    - {fileID: 2030731902418323802, guid: f5754ae134a7d9149b5f94bde029c124, type: 3}
+    <WaveDuration>k__BackingField: 2
+  - _unitPrefabs:
+    - {fileID: 2030731902418323802, guid: 1e27f814cb71eb7498ed06cf7bb86c70, type: 3}
+    - {fileID: 2030731902418323802, guid: 1599ae6af93208c4eb6fb0e1ef7e2b89, type: 3}
+    - {fileID: 2030731902418323802, guid: 1e27f814cb71eb7498ed06cf7bb86c70, type: 3}
+    - {fileID: 2030731902418323802, guid: 7d98c77314214f648b99f858d729deeb, type: 3}
+    <WaveDuration>k__BackingField: 2
+  - _unitPrefabs:
+    - {fileID: 2030731902418323802, guid: e3bb43a4a0db3dd448529f7b1debec88, type: 3}
+    - {fileID: 2030731902418323802, guid: 1e27f814cb71eb7498ed06cf7bb86c70, type: 3}
+    - {fileID: 2030731902418323802, guid: e3bb43a4a0db3dd448529f7b1debec88, type: 3}
+    - {fileID: 2030731902418323802, guid: f5754ae134a7d9149b5f94bde029c124, type: 3}
+    <WaveDuration>k__BackingField: 2
+  - _unitPrefabs:
+    - {fileID: 2030731902418323802, guid: 1599ae6af93208c4eb6fb0e1ef7e2b89, type: 3}
+    - {fileID: 2030731902418323802, guid: 1013b8190fec4674daf850b080aba2c7, type: 3}
+    - {fileID: 2030731902418323802, guid: 1599ae6af93208c4eb6fb0e1ef7e2b89, type: 3}
+    - {fileID: 2030731902418323802, guid: f5754ae134a7d9149b5f94bde029c124, type: 3}
+    - {fileID: 2030731902418323802, guid: f5754ae134a7d9149b5f94bde029c124, type: 3}
+    <WaveDuration>k__BackingField: 3
