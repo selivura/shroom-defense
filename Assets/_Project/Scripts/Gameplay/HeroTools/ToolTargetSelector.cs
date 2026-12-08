@@ -1,6 +1,6 @@
 using NaughtyAttributes;
 using ShroomDefense.Gameplay;
-using ShroomDefense.UI;
+using System;
 using UnityEngine;
 using UnityEngine.Events;
 using VContainer;
@@ -25,18 +25,21 @@ namespace ShroomDefense.Gameplay
         [SerializeField] private ToolTargetSelectType _selectorType = ToolTargetSelectType.Any;
         [SerializeField] private FieldTargetSelectType _selectorFieldType = FieldTargetSelectType.Any;
         [SerializeField] [Required] private TargetSelector _targetSelector;
+        public TargetSelector TargetSelector => _targetSelector;
+
         public UnityEvent<CardTargetData> OnTargetSelected;
         public UnityEvent<CardTargetData> OnInvalidTargetSelected;
         public UnityEvent OnCancelSelect;
 
+        public event Action<CardTargetData, string> OnSelectionFailure;
+        public event Action<CardTargetData> OnTargetSelectionSuccess;
+
         private BattleMap _battleMap;
-        private PopupFactory _popupFactory;
 
         [Inject]
-        public void Construct(BattleMap battleMap, PopupFactory popupFactory)
+        public void Construct(BattleMap battleMap)
         {
             _battleMap = battleMap;
-            _popupFactory = popupFactory;
         }
 
         public void BeginSelectTarget()
@@ -67,18 +70,18 @@ namespace ShroomDefense.Gameplay
             if(!CheckFieldType(targetData, ref failureReason))
             {
                 OnInvalidTargetSelected.Invoke(targetData);
-                _popupFactory.Create(failureReason, Color.red, _targetSelector.transform.position);
+                OnSelectionFailure?.Invoke(targetData, failureReason);
                 return;
             }
             if (!CheckSelectorType(targetData, ref failureReason))
             {
                 OnInvalidTargetSelected.Invoke(targetData);
-                _popupFactory.Create(failureReason, Color.red, _targetSelector.transform.position);
+                OnSelectionFailure?.Invoke(targetData, failureReason);
                 return;
             }
 
             OnTargetSelected.Invoke(targetData);
-            _popupFactory.Create("Target selected!", Color.green, _targetSelector.transform.position);
+            OnTargetSelectionSuccess?.Invoke(targetData);
         }
 
         private bool CheckFieldType(CardTargetData targetData, ref string failureReason)

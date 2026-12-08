@@ -1,0 +1,15 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/Card_styles.uss?fileID=7433441132597879392&amp;guid=0272678be4d99204e8f2e9da06f0dacb&amp;type=3#Card_styles"/>
+    <ui:VisualElement name="Background" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/_Project/Graphics/CardBase.png?fileID=-9217570320976690260&amp;guid=aa1734739671b054b900734d66268651&amp;type=3#CardBase_0&quot;);">
+        <ui:Image source="project://database/Assets/_Project/Graphics/Units/Friendly/BeliyGrib.png?fileID=-9217570320976690260&amp;guid=e4ae5d4ff0af80947848fd2fb1680b07&amp;type=3#BeliyGrib_0" name="Sprite" class="card_image"/>
+        <ui:VisualElement name="Frame" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/_Project/Graphics/CardBase.png?fileID=1944154030&amp;guid=aa1734739671b054b900734d66268651&amp;type=3#CardBase_1&quot;);">
+            <ui:VisualElement name="VisualElement">
+                <ui:Label text="123" name="ResourceCost" class="stat_text"/>
+            </ui:VisualElement>
+            <ui:VisualElement style="flex-grow: 1; flex-direction: row; align-items: flex-end; justify-content: space-between;">
+                <ui:Label text="123" name="Attack" class="stat_text"/>
+                <ui:Label text="123" name="Health" class="stat_text"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

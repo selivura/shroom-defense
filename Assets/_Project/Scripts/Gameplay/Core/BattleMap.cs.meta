@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: 30812df66b967af48a703d705a3ce3ac
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - _mapWorldCellPrefab: {fileID: 5585925036540710124, guid: 4f56196eaa228e24baf6eabe5d893468, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

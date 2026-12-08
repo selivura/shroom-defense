@@ -12,6 +12,10 @@ namespace ShroomDefense.UI
         [CreateProperty] public StyleColor PopUpColor = Color.white;
 
         [SerializeField] private float _moveY = 1;
+        [SerializeField] private float _moveDuration = 0.5f;
+        [SerializeField] private float _disappearDuration = 0.5f;
+
+        Sequence _activeSequence;
 
         private void Awake()
         {
@@ -22,23 +26,29 @@ namespace ShroomDefense.UI
             }
         }
 
+        public void Animate()
+        {
+            transform.localScale = Vector3.one;
+            _activeSequence?.Kill();
+            _activeSequence = DOTween.Sequence(this)
+                .Append(transform.DOMoveY(transform.position.y + _moveY, _moveDuration))
+                .Append(transform.DOScale(Vector3.zero, _disappearDuration))
+                .AppendCallback(() => gameObject.SetActive(false));
+        }
         private void OnEnable()
         {
             _panelRenderer.RegisterUIReloadCallback(OnUIReolad);
-            DOTween.Sequence(transform)
-                .Append(transform.DOMoveY(transform.position.y + _moveY, 0.5f))
-                .AppendCallback(() => gameObject.SetActive(false));
             
         }
         private void OnDisable()
         {
             _panelRenderer.UnregisterUIReloadCallback(OnUIReolad);
-            transform.DOKill();
         }
 
         private void OnUIReolad(PanelRenderer panelRenderer, VisualElement rootElement, int version)
         {
             var popupLabel = rootElement.Q<Label>("PopupLabel");
+            //var background = rootElement.Q<VisualElement>("Background");
             popupLabel.SetBinding("text", new DataBinding
             {
                 dataSourcePath = new PropertyPath(nameof(PopupView.PopUpText))
@@ -47,6 +57,23 @@ namespace ShroomDefense.UI
             {
                 dataSourcePath = new PropertyPath(nameof(PopupView.PopUpColor))
             });
+            //background.SetBinding("style.border-left-color", new DataBinding
+            //{
+            //    dataSourcePath = new PropertyPath(nameof(PopupView.PopUpColor))
+            //});
+            //background.SetBinding("style.border-right-color", new DataBinding
+            //{
+            //    dataSourcePath = new PropertyPath(nameof(PopupView.PopUpColor))
+            //});
+            //background.SetBinding("style.border-top-color", new DataBinding
+            //{
+            //    dataSourcePath = new PropertyPath(nameof(PopupView.PopUpColor))
+            //});
+            //background.SetBinding("style.border-bottom-color", new DataBinding
+            //{
+            //    dataSourcePath = new PropertyPath(nameof(PopupView.PopUpColor))
+            //});
+            //background.dataSource = this;
             popupLabel.dataSource = this;
         }
     }

@@ -19,14 +19,14 @@ PrefabInstance:
     - target: {fileID: 3027680591985074582, guid: defed8496ad816045abd18cdbc4c91cb, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
+      objectReference: {fileID: 1532599409, guid: 485a587fd22ad9b4f8f76c61fbed255f, type: 3}
     - target: {fileID: 3027680591985074582, guid: defed8496ad816045abd18cdbc4c91cb, type: 3}
       propertyPath: m_Color.b
-      value: 0.514151
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3027680591985074582, guid: defed8496ad816045abd18cdbc4c91cb, type: 3}
       propertyPath: m_Color.g
-      value: 0.514151
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3027680591985074582, guid: defed8496ad816045abd18cdbc4c91cb, type: 3}
       propertyPath: m_Color.r

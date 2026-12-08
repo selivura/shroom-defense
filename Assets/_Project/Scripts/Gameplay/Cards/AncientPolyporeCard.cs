@@ -7,7 +7,7 @@ namespace ShroomDefense
     {
         public override int GetCurrentCost()
         {
-            return Mathf.Max(0, ManaCost - _map.DeadEnemyUnitsCount);
+            return Mathf.Max(0, ManaCost - statistics.DeadEnemyUnitsCount);
         }
     }
 }

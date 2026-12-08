@@ -1,4 +1,4 @@
-using System;
+using Cysharp.Threading.Tasks;
 using System.Collections.Generic;
 using UnityEngine;
 using VContainer;
@@ -7,7 +7,6 @@ namespace ShroomDefense.Gameplay
 {
     public class WaveController : MonoBehaviour
     {
-        private TurnManager _turnManager;
         private BattleMap _battleMap;
         private UnitFactory _unitFactory;
         public LevelData LevelData;
@@ -17,43 +16,29 @@ namespace ShroomDefense.Gameplay
         private int _currentWaveDuration = 0;
         private List<Unit> _currentWaveUnits = new();
         private Queue<Unit> _enemiesForSpawnQueue = new();
+        [SerializeField] private float _delayBetweenSpawns = 0.05f;
 
         [Inject]
-        public void Construct(TurnManager turnManager, BattleMap battleMap, UnitFactory unitFactory)
+        public void Construct(BattleMap battleMap, UnitFactory unitFactory)
         {
             _unitFactory = unitFactory;
-            _turnManager = turnManager;
             _battleMap = battleMap;
 
-            _turnManager.OnTurnChanged.AddListener(OnTurnChanged);
             CurrentWaveIndex = -1;
         }
 
-
-        // 0. Update wave duration counter
-        // 1. Check if wave duration is over OR all enemies on field are dead. If not return
-        // 2. Increment wave index
-        // 3. Is the wave index valid? If not, end the game
-        // 4. Spawn enemies for the current wave
-        // 5. Update wave duration counter
-        private void OnTurnChanged(TurnType turnType)
+        public async UniTask AdvanceWaves()
         {
-            if (turnType != TurnType.EnemyAdvance) return;
-            _turnManager.EnemyAdvance();
-            Debug.Log("Enemy advanced...");
-
             _currentWaveDuration--;
 
             if (_enemiesForSpawnQueue.Count > 0)
             {
-                TrySpawningQueuedEnemies();
-                _turnManager.FinishActions();
+                await TrySpawningQueuedEnemies();
                 return;
             }
             RefreshUnitList();
             if (_currentWaveDuration > 0 && _currentWaveUnits.Count > 0)
             {
-                _turnManager.FinishActions();
                 return;
             }
 
@@ -62,7 +47,6 @@ namespace ShroomDefense.Gameplay
             if (CurrentWaveIndex >= LevelData.Waves.Count)
             {
                 Debug.Log("All waves were passed! PLAYER VICTORY!");
-                _turnManager.FinishActions();
                 return;
             }
             Debug.Log("NEW WAVE!");
@@ -74,12 +58,11 @@ namespace ShroomDefense.Gameplay
                 _enemiesForSpawnQueue.Enqueue(unitPrefab);
             }
 
-            TrySpawningQueuedEnemies();
+            await TrySpawningQueuedEnemies();
             RefreshUnitList();
-            _turnManager.FinishActions();
         }
 
-        private void TrySpawningQueuedEnemies()
+        private async UniTask TrySpawningQueuedEnemies()
         {
             for (int i = 0; i < LevelData.RowsNumber; i++)
             {
@@ -101,6 +84,8 @@ namespace ShroomDefense.Gameplay
                 var createdUnit = _unitFactory.Create(prefab);
                 _battleMap.PlaceUnitAt(new Vector2Int(column, i), createdUnit);
                 _currentWaveUnits.Add(createdUnit);
+
+                await UniTask.WaitForSeconds(_delayBetweenSpawns);
             }
         }
 

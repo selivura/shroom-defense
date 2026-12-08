@@ -136,8 +136,8 @@ PanelRenderer:
   sourceAsset: {fileID: 9197481963319205126, guid: d468726002b963e4a9c98f8fa101a97b, type: 3}
   m_ParentUI: {fileID: 0}
   m_WorldSpaceSizeMode: 1
-  m_WorldSpaceWidth: 100
-  m_WorldSpaceHeight: 100
+  m_WorldSpaceWidth: 48
+  m_WorldSpaceHeight: 48
   m_PivotReferenceSize: 0
   m_Pivot: 0
   m_Position: 0
@@ -319,7 +319,7 @@ GameObject:
   - component: {fileID: 580250534723787215}
   - component: {fileID: 3027680591985074582}
   m_Layer: 0
-  m_Name: Square
+  m_Name: Graphics
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

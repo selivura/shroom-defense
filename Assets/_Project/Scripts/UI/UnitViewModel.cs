@@ -1,4 +1,5 @@
 using ShroomDefense.Gameplay;
+using System;
 using Unity.Properties;
 using UnityEngine;
 
@@ -17,13 +18,16 @@ namespace ShroomDefense.UI
         {
             get
             {
-                if(_unitDamageStat == null)
+                if (_unit == null)
                 {
-                    if(_unit.StatController.GetStat(_damageStatType, out _unitDamageStat))
-                    {
-                        return 0;
-                    }
+                    throw new InvalidOperationException("Unit view model requires a unit.");
                 }
+
+                if (_unitDamageStat == null && !_unit.StatController.GetStat(_damageStatType, out _unitDamageStat))
+                {
+                    throw new InvalidOperationException($"Unit '{_unit.name}' is missing damage stat '{_damageStatType}'.");
+                }
+
                 return Mathf.RoundToInt(_unitDamageStat.Value);
             }
         }

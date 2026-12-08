@@ -45,6 +45,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee79ac657c18b274b9cb498458d33e68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShroomDefense.Gameplay.HeroTool
+  <ToolName>k__BackingField: Bucket
+  <Icon>k__BackingField: {fileID: -2005339936, guid: fcf5378bc0a439b41bbbdd10e20e62b2, type: 3}
+  <Description>k__BackingField: Draw a card from your deck.
   <ManaCost>k__BackingField: 2
   OnToolStartUse:
     m_PersistentCalls:
