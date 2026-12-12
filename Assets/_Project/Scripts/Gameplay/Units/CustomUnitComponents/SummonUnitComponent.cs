@@ -41,14 +41,14 @@ namespace ShroomDefense.Gameplay
 
         private Vector2Int? FindEmptyEnemyCell()
         {
-            int enemySide = unit.Position.x < 0 ? 1 : -1;
+            int friendlySide = unit.Position.x > 0 ? 1 : -1;
             int limit = Mathf.Max(Mathf.Abs(_battleMap.MinBounds.x), Mathf.Abs(_battleMap.MaxBounds.x));
 
             for (int y = 0; y < _battleMap.Rows.Count; y++)
             {
                 for (int distance = 1; distance <= limit; distance++)
                 {
-                    int x = enemySide * distance;
+                    int x = friendlySide * distance;
                     if (!_battleMap.Rows[y].Units.ContainsKey(x))
                     {
                         return new Vector2Int(x, y);
