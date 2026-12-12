@@ -261,6 +261,8 @@ MonoBehaviour:
     - key: {fileID: 11400000, guid: 083da34afcc63734bbdbce1ac20a85cf, type: 2}
       value:
         _baseValue: 1
+  _maxHpStatType: {fileID: 11400000, guid: 98a67a176e326fc449d2caca0974326b, type: 2}
+  MechanicDescription: {fileID: 0}
   Faction: {fileID: 0}
   OnUnitDeath:
     m_PersistentCalls:
