@@ -48,6 +48,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4819173608192537785, guid: 5484524ca6f67d94483125512d1f4c41, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -2036359791, guid: eab8b6c351a3c5c4fac80ee77318ecd0, type: 3}
     - target: {fileID: 5363612275122745021, guid: 5484524ca6f67d94483125512d1f4c41, type: 3}
       propertyPath: m_Name
       value: Korzinich
