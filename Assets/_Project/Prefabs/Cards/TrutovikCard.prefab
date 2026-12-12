@@ -44,7 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f538bd63d5b2d5b4da7d6b2057042be8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Gameplay::ShroomDefense.AncientPolyporeCard
-  CardIcon: {fileID: -9217570320976690260, guid: e4ae5d4ff0af80947848fd2fb1680b07, type: 3}
+  CardIcon: {fileID: 193870897, guid: 6082baf25031d584ebc7859d1dd5da74, type: 3}
   <ManaCost>k__BackingField: 9
   <CardName>k__BackingField: Trutovik
   MechanicDescription: {fileID: 11400000, guid: a1000000000000000000000000000010, type: 2}

@@ -48,14 +48,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8050393210091718728, guid: 32903612c352ae34495cd5f7fbe15ab8, type: 3}
-      propertyPath: m_Name
-      value: FriendlyUnitBase
-      objectReference: {fileID: 0}
     - target: {fileID: 6750255117481278737, guid: 32903612c352ae34495cd5f7fbe15ab8, type: 3}
       propertyPath: MechanicDescription
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: a100000000000000000000000000000a, type: 2}
+    - target: {fileID: 7437406538700329548, guid: 32903612c352ae34495cd5f7fbe15ab8, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 1914633790, guid: d85c40b9ef6e92f4fa5c592814234fb9, type: 3}
+    - target: {fileID: 8050393210091718728, guid: 32903612c352ae34495cd5f7fbe15ab8, type: 3}
+      propertyPath: m_Name
+      value: Muhomor
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

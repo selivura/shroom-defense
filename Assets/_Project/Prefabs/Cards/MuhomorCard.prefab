@@ -44,7 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e6d1b6ed45678c4bbf4aca888a8b9d3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Gameplay::ShroomDefense.PatriarchCard
-  CardIcon: {fileID: -9217570320976690260, guid: e4ae5d4ff0af80947848fd2fb1680b07, type: 3}
+  CardIcon: {fileID: 1914633790, guid: d85c40b9ef6e92f4fa5c592814234fb9, type: 3}
   <ManaCost>k__BackingField: 6
   <CardName>k__BackingField: Muhomor
   MechanicDescription: {fileID: 11400000, guid: a100000000000000000000000000000a, type: 2}

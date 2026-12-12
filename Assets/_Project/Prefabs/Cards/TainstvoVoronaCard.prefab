@@ -44,7 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e8b2e9d988c6d24ca61f81853d5511e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Gameplay::ShroomDefense.Gameplay.UnitSpawnCard
-  CardIcon: {fileID: -9217570320976690260, guid: e4ae5d4ff0af80947848fd2fb1680b07, type: 3}
+  CardIcon: {fileID: 4748375, guid: a3e460e7f8f54ad41a008dec8fbd0e8c, type: 3}
   <ManaCost>k__BackingField: 4
   <CardName>k__BackingField: TainstvoVorona
   MechanicDescription: {fileID: 11400000, guid: a100000000000000000000000000000f, type: 2}
