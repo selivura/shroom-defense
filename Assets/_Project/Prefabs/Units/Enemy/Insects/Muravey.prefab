@@ -48,6 +48,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4819173608192537785, guid: 5484524ca6f67d94483125512d1f4c41, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -9217570320976690260, guid: 26cd4342d5441824f925898ba47db73c, type: 3}
     - target: {fileID: 5363612275122745021, guid: 5484524ca6f67d94483125512d1f4c41, type: 3}
       propertyPath: m_Name
       value: Muravey
