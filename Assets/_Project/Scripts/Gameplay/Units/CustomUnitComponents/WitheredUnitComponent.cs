@@ -13,19 +13,30 @@ namespace ShroomDefense.Gameplay
 
         public override async UniTask DoComponentAction()
         {
-            var firstEnemy = unit.FindAllUnitsOnEnemyField()
-                .Where(enemy => enemy.Position.y == unit.Position.y && enemy.CurrentHP > 0)
-                .OrderBy(enemy => Mathf.Abs(enemy.Position.x - unit.Position.x))
-                .FirstOrDefault();
-            if (firstEnemy == null)
+            var suitableEnemies = unit.FindAllUnitsOnEnemyField()
+                .Where(enemy =>
+                {
+                    bool sameRowAndNotDead = enemy.Position.y == unit.Position.y && enemy.CurrentHP > 0;
+                    return sameRowAndNotDead;
+                });
+            if(suitableEnemies == null)
             {
                 return;
             }
-
-            bool hasAttackStat = firstEnemy.StatController.GetStat(_attackStatType, out Stat attackStat);
-            if (!hasAttackStat || attackStat.Value <= _attackThreshold)
+            
+            foreach(var enemy in suitableEnemies)
             {
-                firstEnemy.Instakill(new Damage(unit, 0));
+                if (!enemy.StatController.GetStat(_attackStatType, out Stat attackStat))
+                {
+                    continue;
+                }
+                if (attackStat.Value > _attackThreshold)
+                {
+                    continue;
+                }
+
+                enemy.Instakill(new Damage(unit, 0));
+                return;
             }
         }
     }

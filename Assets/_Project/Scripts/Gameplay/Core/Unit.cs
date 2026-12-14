@@ -60,6 +60,7 @@ namespace ShroomDefense.Gameplay
         public UnityEvent OnAfterExecutingActions;
 
         public UnityEvent OnDamageAbsorbed;
+        public UnityEvent OnShieldRecieved;
         public UnityEvent<int> OnTakeDamage;
         public UnityEvent<int> OnTakeHeal;
         
@@ -177,6 +178,7 @@ namespace ShroomDefense.Gameplay
         public void AddShield()
         {
             _isShielded = true;
+            OnShieldRecieved.Invoke();
         }
 
         public void Heal(int amount)
