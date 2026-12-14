@@ -1,0 +1,117 @@
+:root {
+    --deck-ink: rgb(255, 255, 255);
+    --deck-muted: rgb(200, 200, 200);
+    --deck-panel: rgb(0, 0, 0);
+    --deck-edge: rgb(255, 255, 255);
+}
+
+.deck-build-screen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(12, 12, 12);
+    color: var(--deck-ink);
+}
+
+.deck-build-title {
+    color: var(--deck-ink);
+    font-size: 30px;
+    -unity-font-style: bold;
+    letter-spacing: 2px;
+    -unity-text-align: middle-center;
+}
+
+.step {
+    flex-direction: column;
+    align-items: center;
+    margin-top: 28px;
+    width: 100%;
+}
+
+.step-hidden {
+    display: none;
+}
+
+.step-title {
+    color: var(--deck-muted);
+    font-size: 16px;
+    letter-spacing: 1px;
+    -unity-text-align: middle-center;
+}
+
+.card-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    margin-top: 24px;
+}
+
+.tool-options {
+    min-width: 480px;
+}
+
+.offer-cards {
+    min-width: 480px;
+}
+
+.offer-card {
+    width: 150px;
+    height: 210px;
+    margin-left: 12px;
+    margin-right: 12px;
+}
+
+.tool-option {
+    width: 150px;
+    height: 210px;
+    margin-left: 12px;
+    margin-right: 12px;
+}
+
+.tool-option > Image,
+.offer-card > Image {
+    flex-grow: 1;
+    scale-x: 0;
+}
+
+.deck-counter {
+    color: var(--deck-ink);
+    font-size: 18px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.deck-preview {
+    min-height: 60px;
+    flex-wrap: wrap;
+    max-width: 90%;
+}
+
+.mini-card {
+    width: 44px;
+    height: 62px;
+    margin-left: 4px;
+    margin-right: 4px;
+}
+
+.menu-button {
+    min-height: 48px;
+    margin-top: 36px;
+    border-radius: 0;
+    border-width: 1px;
+    border-color: var(--deck-edge);
+    background-color: var(--deck-panel);
+    color: var(--deck-ink);
+    font-size: 16px;
+    -unity-font-style: bold;
+}
+
+.menu-button:hover {
+    background-color: rgb(41, 41, 41);
+}

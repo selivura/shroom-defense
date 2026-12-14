@@ -82,6 +82,13 @@ namespace ShroomDefense
             HasDraftedDeck = true;
         }
 
+        public void ResetDraft()
+        {
+            DraftedDeck.CardPrefabs.Clear();
+            HeroTool = null;
+            HasDraftedDeck = false;
+        }
+
         public void ResetRun()
         {
             _levels.Clear();

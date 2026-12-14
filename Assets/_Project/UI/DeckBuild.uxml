@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/DeckBuild.uss?fileID=7433441132597879392&amp;guid=86b746667ced47e19b58f92a45d5ca32&amp;type=3#DeckBuild"/>
+    <ui:VisualElement name="deckBuildScreen" class="deck-build-screen">
+        <ui:Label name="screenTitle" text="СОБЕРИ КОЛОДУ" class="deck-build-title"/>
+        <ui:VisualElement name="toolStep" class="step">
+            <ui:Label name="toolStepTitle" text="Выбери инструмент" class="step-title"/>
+            <ui:VisualElement name="toolOptions" class="card-row tool-options"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="cardStep" class="step step-hidden">
+            <ui:Label name="deckCounter" text="Колода: 0/15" class="deck-counter"/>
+            <ui:VisualElement name="offerCards" class="card-row offer-cards"/>
+            <ui:VisualElement name="deckPreview" class="card-row deck-preview"/>
+        </ui:VisualElement>
+        <ui:Button name="menuButton" text="В МЕНЮ" class="menu-button"/>
+    </ui:VisualElement>
+</ui:UXML>

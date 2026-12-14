@@ -125,7 +125,7 @@ namespace ShroomDefense.Core
             if (AutoExpand)
                 return CreateObject(true);
 
-            throw new System.Exception("BRUH NO ELEM&&&!&!&!& (((");
+            throw new System.InvalidOperationException();
         }
     }
 }

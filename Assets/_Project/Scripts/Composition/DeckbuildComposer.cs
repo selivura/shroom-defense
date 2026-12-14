@@ -23,14 +23,27 @@ namespace ShroomDefense
                 _deckBuilder.CompleteLevel();
             }
 
-            _deckBuilder.DraftCardsDummy();
-            UniTask.Create(() => LoadIntoGameplay());
+            _deckBuilder.StartDraftSession();
+            RunDraftAsync().Forget();
         }
 
-        private async UniTask LoadIntoGameplay()
+        private async UniTask RunDraftAsync()
         {
-            await SceneManager.UnloadSceneAsync("DeckBuild").ToUniTask();
+            DraftOutcome outcome = await _deckBuilder.WaitForCompletionAsync();
+            if (outcome != DraftOutcome.Completed)
+            {
+                // Пользователь вернулся в меню; переход между сценами уже обработан со стороны вида.
+                return;
+            }
+
+            _deckBuilder.CommitDraftToResults();
+            await LoadIntoGameplayAsync();
+        }
+
+        private async UniTask LoadIntoGameplayAsync()
+        {
             await SceneManager.LoadSceneAsync("Gameplay", LoadSceneMode.Additive).ToUniTask();
+            await SceneManager.UnloadSceneAsync("DeckBuild").ToUniTask();
         }
     }
 }
