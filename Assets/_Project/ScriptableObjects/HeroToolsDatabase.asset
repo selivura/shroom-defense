@@ -14,3 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShroomDefense.Gameplay.HeroToolsDatabase
   _tools:
   - {fileID: 8948935356582837514, guid: 8858ded9c4648494bb25060dee6c959d, type: 3}
+  - {fileID: 5664232106533426945, guid: 06e7cf717f8569d48b1bf15f894d4c7f, type: 3}
+  - {fileID: 4314617727501900102, guid: 29a97a215806c0c4eba9453802d8076f, type: 3}
+  - {fileID: 2265557068068933331, guid: b78ab4d2f63c05444b3838569b72b653, type: 3}
+  - {fileID: 1472791002020183899, guid: 7eac29123abb51c4ea95b065ad7f0178, type: 3}
